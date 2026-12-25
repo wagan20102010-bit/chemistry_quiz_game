@@ -1,875 +1,417 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
-<title>تحدّي الفيزياء</title>
-<meta name="claude:search" content="مسابقة صفية تفاعلية في الفيزياء بعنوان تحدي الفيزياء للعرض على شاشة الفصل أو الآيباد. 15 سؤالا بنمط التحصيلي، لكل سؤال مشهد فيزيائي متحرك. تتحكم المعلمة بالمجموعات أو الطالبات والمؤقت (3 دقائق لكل فرصة) والنقاط والانتقال بين الأسئلة يدويا، مع لوحة نتائج وشاشة ختامية.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Tajawal:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدّي المختبر التحصيلي - كيمياء</title>
 <style>
-/* التصميم: ورقة رسم هندسي عاجية، حبر نيلي، بنفسجي أساسي مع تركواز وذهب ووردي. العنوان الرئيسي Tajawal الثقيل وبقية العناوين El Messiri والنص IBM Plex Sans Arabic */
-:root{
-  --paper:#FAF7F0; --card:#FFFFFF; --ink:#1D1840; --ink2:#5B5679;
-  --violet:#5B45B0; --violet-d:#3C2B87; --violet-s:#ECE7FA;
-  --teal:#13808A; --teal-s:#D9F1EF; --gold:#C8962B; --gold-s:#FBEDC8;
-  --rose:#C2467F; --rose-s:#FBE4EE; --sky:#2F82D6; --sky-s:#DCEBFA;
-  --line:#DAD4EB; --good:#1B8657; --good-s:#DDF4E8; --bad:#C23A41; --bad-s:#FBE3E4;
-  --f-h:'El Messiri','IBM Plex Sans Arabic',system-ui,sans-serif;
-  --f-t:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
-  --f-b:'IBM Plex Sans Arabic',system-ui,sans-serif;
-  --f-m:'IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif;
-  --f-eq:'STIX Two Text','Times New Roman',serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-body{margin:0;background-color:var(--paper);
-  background-image:linear-gradient(rgba(91,69,176,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(91,69,176,.05) 1px,transparent 1px);background-size:34px 34px;
-  color:var(--ink);font-family:var(--f-b);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-[hidden],.hidden{display:none!important}
-.screen{display:none;min-height:100vh;padding-block:22px}
-.screen.on{display:block;animation:enter .45s ease both}
-@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.wrap{max-width:1500px;margin:0 auto}
-.ltr{direction:ltr;unicode-bidi:isolate;font-weight:600;white-space:nowrap}
-h1,h2,h3{font-family:var(--f-h);margin:0}
-.btn{border:0;border-radius:14px;padding:12px 28px;font-family:var(--f-h);font-weight:700;font-size:20px;background:var(--violet);color:#fff;box-shadow:0 4px 0 var(--violet-d);transition:transform .12s,box-shadow .12s,background .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--violet-d)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--violet-d)}
-.btn:disabled{background:#BDB8D2;box-shadow:0 4px 0 #9F99B8;cursor:not-allowed;transform:none}
-.btn.ghost{background:var(--card);color:var(--violet-d);border:2px solid var(--violet);box-shadow:none;padding:9px 20px;font-size:18px}
-.btn.ghost:hover{background:var(--violet-s);transform:none;box-shadow:none}
-.btn.sm{font-size:17px;padding:8px 18px;border-radius:12px}
-.btn.danger{background:var(--card);color:var(--bad);border:2px solid #F0B6B9;box-shadow:none;padding:6px 14px;font-size:16px}
-.btn.danger:hover{background:var(--bad-s);transform:none;box-shadow:none}
-/* الافتتاحية */
-.splash{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100vh - 44px)}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-family:var(--f-t);font-weight:800;font-size:20px;margin-bottom:8px}
-.kicker::before{content:"";width:34px;height:3px;background:var(--teal);border-radius:3px}
-.title{font-family:var(--f-t);font-size:clamp(48px,7vw,92px);font-weight:900;line-height:1.1;color:var(--violet-d);margin-bottom:6px}
-.title span{display:inline-block;background:linear-gradient(transparent 72%,var(--gold-s) 72%);padding:0 6px}
-.plaque{display:inline-grid;grid-template-columns:auto 1fr;gap:10px 22px;padding:20px 28px;background:var(--card);border:2px solid var(--line);border-radius:18px;margin:26px 0 34px}
-.plaque dt{color:var(--ink2)} .plaque dd{margin:0;font-family:var(--f-h);font-weight:700;font-size:22px}
-.orbit{width:100%;max-width:560px;justify-self:center}
-/* اختيار الوضع */
-.head{text-align:center;margin-bottom:26px}
-.head h2{font-size:clamp(30px,4.2vw,50px);font-weight:900;color:var(--violet-d)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto 26px}
-.mode{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);font-family:var(--f-h);font-weight:800;font-size:28px;transition:.18s}
-.mode:hover{transform:translateY(-5px)}
-.mode.a:hover{border-color:var(--teal);background:var(--teal-s)} .mode.b:hover{border-color:var(--violet);background:var(--violet-s)} .mode.c:hover{border-color:var(--gold);background:var(--gold-s)}
-.mode svg{width:120px;height:92px}
-.center{text-align:center}
-/* الإعداد */
-.setup{max-width:1000px;margin:0 auto;display:grid;gap:16px}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
-.panel>label{display:block;font-family:var(--f-h);font-weight:700;margin-bottom:8px}
-textarea,input[type=text],input[type=number],select{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
-textarea{min-height:120px;resize:vertical}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>input{flex:1;min-width:180px}
-.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.gcard{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--paper);display:grid;gap:8px;align-content:start}
-.gcard .gh{display:flex;gap:8px}
-.gcard .gname{font-family:var(--f-h);font-weight:700}
-.mrow{display:flex;gap:8px} .mrow input{padding:7px 12px}
-.xbtn{flex:none;width:40px;border:2px solid #F0B6B9;background:var(--card);color:var(--bad);border-radius:10px;font-weight:700;font-size:20px;line-height:1}
-.xbtn:hover{background:var(--bad-s)}
-.err{outline:3px solid var(--bad)!important}
-.msg{color:var(--bad);font-weight:600;min-height:1.5em}
-.count{color:var(--ink2);font-weight:500}
-/* واجهة المسابقة */
-.hud{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 20px;margin-bottom:14px}
-.qnum{font-family:var(--f-h);font-weight:800;font-size:26px;color:var(--violet-d);white-space:nowrap}
-.bar{height:10px;border-radius:99px;background:var(--violet-s);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--teal));border-radius:99px;transition:width .5s}
-.timer{position:relative;overflow:hidden;min-width:190px;text-align:center;padding:4px 20px 6px;border-radius:16px;background:var(--teal-s);color:#0C5E66;transition:background .3s,color .3s}
-.timer b{display:block;position:relative;font-family:var(--f-m);font-weight:700;font-size:38px;line-height:1.15;direction:ltr;font-variant-numeric:tabular-nums}
-.timer em{display:block;position:relative;font-style:normal;font-size:15px;font-weight:600;margin-top:-4px}
-.timer i{position:absolute;inset:auto 0 0 0;height:5px;background:currentColor;opacity:.35;transform-origin:right;transition:transform .25s linear}
-.timer.idle{background:var(--sky-s);color:#17508F} .timer.pause{background:var(--gold-s);color:#7A5600}
-.timer.warn{background:var(--gold-s);color:#7A5600} .timer.end{background:var(--bad-s);color:var(--bad)}
-.lab{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
-.main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
-.right,.leftc{display:grid;gap:14px;align-content:start}
-.scene{border-radius:20px;overflow:hidden;border:2px solid var(--line);background:#fff;line-height:0}
-.scene svg{width:100%;height:auto;display:block;direction:ltr;unicode-bidi:isolate}
-.scene text{font-family:var(--f-m);font-weight:700;font-size:15px}
-.scene .hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.scene .hd{paint-order:stroke;stroke:#0B1437;stroke-width:4px;stroke-linejoin:round}
-.scene .ar{font-size:14px}
-.qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px}
-.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.qno{background:var(--violet);color:#fff;border-radius:12px;padding:2px 14px;font-family:var(--f-h);font-weight:800;font-size:19px}
-.qtitle{font-family:var(--f-h);font-weight:800;font-size:24px;color:var(--violet-d)}
-.qtext{font-size:clamp(22px,2vw,29px);font-weight:600;line-height:1.7;margin:0}
-.opts{display:grid;gap:11px;margin-top:16px}
-.opt{display:flex;align-items:center;gap:16px;border:3px solid var(--line);border-radius:16px;background:var(--paper);padding:10px 16px;font-size:clamp(22px,2vw,28px);font-weight:600;transition:.25s}
-.opt .lt{flex:none;width:46px;height:46px;border-radius:12px;background:var(--violet);color:#fff;display:grid;place-items:center;font-family:var(--f-h);font-weight:800;font-size:24px;transition:.25s}
-.opt.right{border-color:var(--good);background:var(--good-s);transform:scale(1.02)} .opt.right .lt{background:var(--good)}
-.opt.dim{opacity:.5}
-.helps{display:grid;gap:10px}
-.help{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.help>button{width:100%;border:0;background:var(--sky-s);color:#17508F;font-family:var(--f-h);font-weight:800;font-size:21px;padding:11px;display:flex;justify-content:center}
-.help.f>button{background:var(--rose-s);color:#8E2A59}
-.help>button[aria-expanded=true]{filter:saturate(1.3)}
-.help .body{padding:12px 16px;font-size:22px;animation:enter .3s both}
-.gv{display:flex;gap:14px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line)} .gv:last-child{border:0}
-.gv .ex{font-family:var(--f-eq);font-size:27px;font-weight:500;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.gv .ex i{font-style:italic}
-.gv .nt{color:var(--ink2);font-size:19px}
-.formula{text-align:center;font-size:25px;padding:4px 0}
-.eq{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--f-eq);font-size:1.15em;white-space:nowrap;font-weight:500}
-.eq i{font-style:italic}
-.eq sub{font-size:.65em;vertical-align:-.3em;line-height:0} .eq sup{font-size:.65em;vertical-align:.55em;line-height:0}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em}
-.fr>.n{border-bottom:2px solid currentColor;padding:0 .25em .06em;line-height:1.25} .fr>.d{padding:.06em .25em 0;line-height:1.25}
-.rt{display:inline-flex;align-items:stretch;vertical-align:middle}
-.rs{font-size:1.5em;line-height:1;align-self:center} .rb{border-top:2px solid currentColor;padding:.1em .3em 0}
-.big{font-size:2.4em;font-weight:300;line-height:.8;vertical-align:middle}
-.timeup{display:flex;align-items:center;gap:12px;background:var(--bad-s);color:var(--bad);border:2px solid var(--bad);border-radius:14px;padding:8px 16px;font-family:var(--f-h);font-weight:800;font-size:22px;animation:enter .3s both}
-/* لوحة المعلمة */
-.panelT{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;position:sticky;top:12px;display:grid;gap:10px;max-height:calc(100vh - 24px);overflow:auto}
-.panelT h3{font-size:21px;font-weight:800;color:var(--violet-d)}
-.now{background:var(--violet-s);border-radius:14px;padding:8px 12px}
-.now small{color:var(--ink2);font-size:14px;display:block}
-.now b{font-family:var(--f-h);font-size:21px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.now span{font-size:14px;color:var(--ink2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.plist{display:grid;gap:6px;max-height:190px;overflow:auto;padding:2px}
-.prow{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 8px;text-align:right;font-weight:600}
-.prow.cur{border-color:var(--violet);background:var(--violet-s)}
-.prow .rk{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--violet-d);border:1px solid var(--line)}
-.prow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prow .tm{font-family:var(--f-m);font-size:14px;color:var(--ink2);direction:ltr}
-.prow .tm.done{color:var(--bad)}
-.prow .sc{font-family:var(--f-m);font-weight:700;font-size:20px;min-width:44px;text-align:center;direction:ltr}
-.prow .sc.flash{animation:flash .9s}
-@keyframes flash{0%{background:var(--gold-s);transform:scale(1.25)}100%{background:transparent;transform:none}}
-.tctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tctl .btn{padding:8px 6px;font-size:17px}
-.sect{font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:-4px}
-.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr}
-.pts button{border-radius:10px;padding:8px 0;font-family:var(--f-m);font-weight:700;font-size:19px;position:relative}
-.pts .p{background:var(--good-s);color:var(--good);border:2px solid #A9DEC3} .pts .m{background:var(--bad-s);color:var(--bad);border:2px solid #F0B6B9}
-.pts button:active{transform:scale(.94)}
-.cust{display:grid;grid-template-columns:1fr auto auto;gap:6px;direction:ltr}
-.cust input{text-align:center;font-family:var(--f-m);padding:8px}
-.cust button{border-radius:10px;border:2px solid;font-weight:700;padding:0 12px}
-.cust .p{background:var(--good-s);color:var(--good);border-color:#A9DEC3} .cust .m{background:var(--bad-s);color:var(--bad);border-color:#F0B6B9}
-.acts{display:grid;gap:8px}
-.delta{position:fixed;font-family:var(--f-m);font-weight:800;font-size:30px;pointer-events:none;animation:up 1.1s forwards;z-index:50;text-shadow:0 2px 0 #fff}
-.delta.p{color:var(--good)} .delta.m{color:var(--bad)}
-@keyframes up{to{transform:translateY(-44px);opacity:0}}
-/* لوحة النتائج داخل المسابقة */
-.rpane{display:none}
-.lab.showres .main{display:none} .lab.showres .rpane{display:block}
-.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end;max-width:760px;margin:0 auto 22px;direction:ltr}
-.pod{border-radius:18px 18px 0 0;text-align:center;padding:12px 8px;color:#fff;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;transform-origin:bottom}
-.podium.anim .pod{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.pod b{font-family:var(--f-h);font-size:clamp(18px,2.2vw,26px);overflow-wrap:anywhere;line-height:1.3}
-.pod span{font-family:var(--f-m);font-weight:700;font-size:clamp(24px,3vw,38px)}
-.pod i{font-style:normal;font-family:var(--f-h);font-weight:900;font-size:clamp(30px,4vw,52px);opacity:.85}
-.pod.p1{background:linear-gradient(#D9A93A,#B8861E);min-height:230px} .pod.p2{background:linear-gradient(#8E9BB4,#6C7893);min-height:170px}
-.podium.anim .p1{animation-delay:.3s} .podium.anim .p2{animation-delay:.15s} .pod.p3{background:linear-gradient(#C98A5B,#A86B3F);min-height:130px}
-@keyframes rise{from{transform:scaleY(.05);opacity:0}to{transform:none;opacity:1}}
-.rlist{display:grid;gap:8px;max-width:760px;margin:0 auto}
-.res{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 18px;font-family:var(--f-h);font-weight:700;font-size:22px}
-.res .rk{min-width:150px;font-family:var(--f-b);font-size:17px;color:var(--ink2);font-weight:600}
-.res .pt{font-family:var(--f-m);direction:ltr;font-size:28px;font-weight:700}
-.res.t1{background:var(--gold-s);border-color:var(--gold)}
-.rtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media (max-width:1100px){
-  .lab{grid-template-columns:1fr} .panelT{position:static;max-height:none}
-  .main{grid-template-columns:1fr} .splash{grid-template-columns:1fr;text-align:center}
-  .modes{grid-template-columns:1fr} .hud{grid-template-columns:1fr auto} .prog{grid-column:1/-1;order:3}
-}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
-.ask{display:block;margin-top:12px;padding:10px 14px;border-radius:12px;background:#EDE8FA;color:var(--ink);border-inline-start:5px solid var(--violet)}.ask b{font-family:var(--f-h);color:var(--violet)}
+  :root {
+    --primary: #1b4965;
+    --secondary: #2a9d8f;
+    --accent: #e9c46a;
+    --danger: #e76f51;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --text: #1d3557;
+    --muted: #5c6f7e;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #eef4f8 0%, #dbe7f0 100%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(27, 73, 101, 0.12);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #23648a);
+    color: #fff;
+    padding: 22px 26px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #edf3f7;
+    padding: 12px 24px;
+    font-weight: bold;
+    border-bottom: 1px solid #d5e1e8;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .badge {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #d5e1e8;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--secondary);
+    transition: width 0.35s ease;
+  }
+  main { padding: 26px; }
+  .question-card {
+    background: #f9fbfd;
+    border: 1px solid #e1ebf0;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .stage-label {
+    display: inline-block;
+    background: #e6f4f1;
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin: 6px 0 18px;
+    line-height: 1.6;
+  }
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: right;
+    background: #fff;
+    border: 2px solid #d3e0e8;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #f0faf8;
+  }
+  .opt-btn.correct {
+    background: #e6f7ef;
+    border-color: var(--secondary);
+    color: #145a46;
+    font-weight: bold;
+  }
+  .opt-btn.wrong {
+    background: #fdeceb;
+    border-color: var(--danger);
+    color: #9e2a1c;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #e6f7ef; border-right: 4px solid var(--secondary); }
+  .feedback.bad { background: #fdeceb; border-right: 4px solid var(--danger); }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #14364a; }
+  .btn.secondary { background: var(--secondary); }
+  .btn.secondary:hover { background: #218377; }
+  .start-screen, .end-screen { text-align: center; padding: 20px 10px; }
+  .start-screen h2, .end-screen h2 { color: var(--primary); margin-bottom: 12px; }
+  .score-box {
+    background: #f0f6fa;
+    border: 2px solid var(--secondary);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 360px;
+  }
+  .score-big { font-size: 2.5rem; font-weight: bold; color: var(--secondary); }
+  footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #f4f7f9;
+    border-top: 1px solid #e1ebf0;
+  }
 </style>
-<div id="app" dir="rtl" lang="ar">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🧪 تحدّي المختبر التحصيلي</h1>
+    <p>لعبة تفاعلية مبنية على ملزمة «رحلة التميز والاستعداد في الكيمياء»</p>
+  </header>
 
-<section class="screen on" id="s-splash"><div class="wrap splash">
-  <div>
-    <h1 class="title"><span>تحدّي الفيزياء</span></h1>
-    <dl class="plaque"><dt>إعداد :</dt><dd>وجن منصور</dd><dt>معلمة المادة :</dt><dd id="teacher"></dd></dl>
-    <div><button class="btn" id="b-start">ابدأ المسابقة</button></div>
+  <div class="status-bar" id="statusBar" style="display:none;">
+    <div>النقاط: <span class="badge" id="scoreVal">0</span></div>
+    <div>الأرواح: <span id="heartsVal">❤️❤️❤️</span></div>
+    <div>السؤال: <span id="progressText">1 / 12</span></div>
   </div>
-  <svg class="orbit" viewBox="0 0 520 520" aria-hidden="true">
-    <defs><radialGradient id="sun" cx=".38" cy=".33"><stop offset="0" stop-color="#FFEDB5"/><stop offset="1" stop-color="#C8962B"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFD477" stop-opacity=".55"/><stop offset="1" stop-color="#FFD477" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="260" cy="260" r="236" fill="none" stroke="#DAD4EB" stroke-width="2"/>
-    <circle cx="260" cy="260" r="168" fill="none" stroke="#CFC5F2" stroke-width="2" stroke-dasharray="3 9"/>
-    <circle cx="260" cy="260" r="100" fill="none" stroke="#B9E3E1" stroke-width="2"/>
-    <circle cx="260" cy="260" r="110" fill="url(#glow)"/>
-    <g><animateTransform attributeName="transform" type="rotate" from="0 260 260" to="360 260 260" dur="9s" repeatCount="indefinite"/><circle cx="360" cy="260" r="11" fill="#13808A"/></g>
-    <g><animateTransform attributeName="transform" type="rotate" from="140 260 260" to="500 260 260" dur="24.7s" repeatCount="indefinite"/><circle cx="428" cy="260" r="15" fill="#5B45B0"/><circle cx="428" cy="260" r="23" fill="none" stroke="#5B45B0" stroke-opacity=".25" stroke-width="2"/></g>
-    <g><animateTransform attributeName="transform" type="rotate" from="250 260 260" to="610 260 260" dur="52s" repeatCount="indefinite"/><circle cx="496" cy="260" r="17" fill="#C2467F"/></g>
-    <circle cx="260" cy="260" r="46" fill="url(#sun)"/>
-  </svg>
-</div></section>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-<section class="screen" id="s-mode"><div class="wrap">
-  <div class="head"><h2>اختاري نظام المشاركة</h2></div>
-  <div class="modes">
-    <button class="mode b" data-mode="teams">
-      <svg viewBox="0 0 130 100" aria-hidden="true"><circle cx="65" cy="26" r="16" fill="#5B45B0"/><path d="M38 90c0-20 12-32 27-32s27 12 27 32z" fill="#BBA9F0"/><circle cx="24" cy="42" r="12" fill="#C2467F"/><path d="M4 92c0-16 8-27 20-27 6 0 11 2 14 6-6 7-9 14-9 21z" fill="#F2A9C8"/><circle cx="106" cy="42" r="12" fill="#13808A"/><path d="M126 92c0-16-8-27-20-27-6 0-11 2-14 6 6 7 9 14 9 21z" fill="#8FD3CF"/></svg>
-      نظام المجموعات</button>
-    <button class="mode a" data-mode="solo">
-      <svg viewBox="0 0 130 100" aria-hidden="true"><circle cx="65" cy="30" r="20" fill="#13808A"/><path d="M25 96c0-24 18-38 40-38s40 14 40 38z" fill="#8FD3CF"/></svg>
-      النظام الفردي</button>
-    <button class="mode c" data-mode="skip">
-      <svg viewBox="0 0 130 100" aria-hidden="true"><path d="M30 20L72 50L30 80Z" fill="#C8962B"/><path d="M76 20L118 50L76 80Z" fill="#E8C675"/></svg>
-      تخطي الإعداد</button>
-  </div>
-  <div class="center"><button class="btn ghost" id="b-mode-back">رجوع</button></div>
-</div></section>
-
-<section class="screen" id="s-teams"><div class="wrap setup">
-  <div class="head"><h2>المجموعات</h2></div>
-  <div class="panel"><div class="gcards" id="gcards"></div>
-    <div style="margin-top:14px"><button class="btn sm" id="b-addg">إضافة مجموعة</button></div></div>
-  <div class="msg" id="msg-t"></div>
-  <div class="row" style="justify-content:space-between"><button class="btn ghost" id="b-t-back">رجوع</button><button class="btn" id="b-t-go">ابدأ المسابقة</button></div>
-</div></section>
-
-<section class="screen" id="s-solo"><div class="wrap setup">
-  <div class="head"><h2>الطالبات</h2></div>
-  <div class="panel"><label for="paste">إضافة قائمة: الصقي الأسماء، اسم في كل سطر</label><textarea id="paste"></textarea>
-    <div style="margin-top:10px"><button class="btn sm" id="b-addlist">إضافة القائمة</button></div></div>
-  <div class="panel"><label>المشاركات <span class="count" id="solo-count"></span></label><div class="gcards" id="solos"></div></div>
-  <div class="msg" id="msg-s"></div>
-  <div class="row" style="justify-content:space-between"><button class="btn ghost" id="b-s-back">رجوع</button><button class="btn" id="b-s-go">ابدأ المسابقة</button></div>
-</div></section>
-
-<section class="screen" id="s-lab"><div class="wrap">
-  <div class="hud">
-    <div class="qnum" id="qnum"></div>
-    <div class="prog"><div class="bar"><i id="progbar"></i></div></div>
-    <div class="timer idle" id="timer"><i id="tbar"></i><b id="tdig">3:00</b><em id="tst"></em></div>
-  </div>
-  <div class="lab" id="lab">
-    <div>
-      <div class="main">
-        <div class="right">
-          <div class="qcard">
-            <div class="qhead"><span class="qno" id="qno"></span><span class="qtitle" id="qtitle"></span></div>
-            <p class="qtext" id="qtext"></p>
-            <div class="opts" id="opts"></div>
-          </div>
-          <div class="timeup" id="timeup" hidden>انتهى الوقت</div>
-        </div>
-        <div class="leftc">
-          <div class="scene" id="scene"></div>
-          <div class="helps">
-            <div class="help"><button id="h-giv" aria-expanded="false">المعطيات</button><div class="body" id="b-giv" hidden></div></div>
-            <div class="help f"><button id="h-law" aria-expanded="false">القانون</button><div class="body" id="b-law" hidden></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="rpane" id="rpane"></div>
+  <main>
+    <div id="startScreen" class="start-screen">
+      <h2>أهلاً بكِ في التحدّي!</h2>
+      <p>أجيبي عن أسئلة الكيمياء التحصيلية، اجمعي أكبر عدد من النقاط، واحصلي على شارة <strong>«نخبة التحصيلي»</strong>.</p>
+      <p style="color:#5c6f7e;">كل إجابة صحيحة = <strong>+10 نقاط</strong> | لديكِ <strong>3 أرواح</strong> (تُفقد روح عند الخطأ).</p>
+      <button class="btn secondary" onclick="startGame()">ابدئي اللعب 🚀</button>
     </div>
-    <aside class="panelT" aria-label="لوحة تحكم المعلمة">
-      <h3>لوحة المعلمة</h3>
-      <div class="now" id="now"><small>المشاركة الحالية</small><b id="now-name"></b><span id="now-mem"></span></div>
-      <div id="plist-wrap"><div class="sect">اختاري المشاركة</div><div class="plist" id="plist"></div></div>
-      <div class="tctl"><button class="btn ghost sm" id="b-pause">إيقاف مؤقت</button><button class="btn ghost sm" id="b-redo">إعادة السؤال</button></div>
-      <div id="pts-wrap">
-        <div class="sect">النقاط لـ</div>
-        <select id="tgt" aria-label="المشاركة التي تُعدَّل نقاطها"></select>
-        <div class="pts" style="margin-top:8px"><button class="p" data-d="5">+5</button><button class="p" data-d="10">+10</button><button class="m" data-d="-5">−5</button><button class="m" data-d="-10">−10</button></div>
-        <button class="btn ghost sm" id="b-cust" style="width:100%;margin-top:8px" aria-expanded="false">قيمة مخصصة</button>
-        <div class="cust" id="cust" hidden style="margin-top:8px"><input type="number" id="cv" min="1" step="1" inputmode="numeric" aria-label="القيمة"><button class="p" id="c-add">إضافة</button><button class="m" id="c-sub">خصم</button></div>
-      </div>
-      <div class="acts">
-        <button class="btn ghost sm" id="b-reveal">إظهار الإجابة</button>
-        <button class="btn" id="b-next">السؤال التالي</button>
-        <button class="btn ghost sm" id="b-res">لوحة النتائج</button>
-      </div>
-    </aside>
-  </div>
-</div></section>
 
-<section class="screen" id="s-final"><div class="wrap">
-  <div class="head"><h2>نهاية المسابقة</h2></div>
-  <div id="final"></div>
-  <div class="center" style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <button class="btn ghost" id="b-f-back">العودة إلى الأسئلة</button><button class="btn" id="b-new">مسابقة جديدة</button>
-  </div>
-</div></section>
-<canvas id="confetti" hidden></canvas>
+    <div id="quizScreen" style="display:none;">
+      <div class="question-card">
+        <div class="stage-label" id="stageLabel"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">السؤال التالي ⬅</button>
+      </div>
+    </div>
+
+    <div id="endScreen" class="end-screen" style="display:none;">
+      <h2 id="endTitle">انتهت اللعبة!</h2>
+      <div class="score-box">
+        <div>مجموع نقاطك النهائي</div>
+        <div class="score-big" id="finalScore">0</div>
+        <div id="badgeTitle" style="font-weight:bold; margin-top:8px;"></div>
+      </div>
+      <button class="btn secondary" onclick="startGame()">إعادة اللعب 🔄</button>
+    </div>
+  </main>
+
+  <footer>مبنية على محتوى: رحلة التميز والاستعداد في الكيمياء – الصف الثاني الثانوي</footer>
 </div>
+
 <script>
-/* ===== إعدادات يمكن تعديلها ===== */
-const TEACHER_NAME='أمجاد الحربي';   /* اسم معلمة المادة */
-const DURATION=180;                  /* مدة كل فرصة بالثواني (ثابتة) */
-
-/* ===== أدوات الرسوم المتحركة (SMIL) ===== */
-const A=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="${c}"/></marker>`;
-const SV=(label,inner)=>`<svg viewBox="0 0 400 260" role="img" aria-label="${label}">${inner}</svg>`;
-const KT=p=>p.map(x=>+x[0].toFixed(4)).join(';');
-const AN=(attr,p,dur)=>`<animate attributeName="${attr}" values="${p.map(x=>x[1]).join(';')}" keyTimes="${KT(p)}" dur="${dur}s" repeatCount="indefinite"/>`;
-const AT=(type,p,dur)=>`<animateTransform attributeName="transform" type="${type}" values="${p.map(x=>x[1]).join(';')}" keyTimes="${KT(p)}" dur="${dur}s" repeatCount="indefinite"/>`;
-const ROT=(cx,cy,dur,deg=360)=>`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${deg} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>`;
-const ez=u=>u*u*(3-2*u);
-/* حركة من 0 إلى 1 خلال الجزء m من الدورة ثم ثبات ثم عودة خفية */
-const MV=(f,m=.66,n=16)=>{const p=[];for(let i=0;i<=n;i++)p.push([m*i/n,f(i/n)]);p.push([.9,f(1)],[.9001,f(0)],[1,f(0)]);return p};
-const FADE=d=>AN('opacity',[[0,1],[.86,1],[.9,0],[.97,0],[1,1]],d);
-const SW=(a,b,cyc,m,mid)=>{const p=[];for(let c=0;c<=cyc*2;c++)p.push([m*c/(cyc*2),c%2?b:a]);p.push([m+.001,mid],[1,mid]);return p};
-const SC=[];
-
-/* 1 الشغل: طالبة تدفع عربة تسوق */
-SC[0]=()=>{const D=6;return SV('طالبة تدفع عربة تسوق فتتحرك العربة بإزاحة 5 أمتار وتميل القوة بزاوية 60 درجة عن اتجاه الإزاحة',`
-<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6EBFF"/><stop offset="1" stop-color="#F6FBFF"/></linearGradient>${A('m1','#D32F2F')}${A('m1b','#37474F')}${A('m1d','#2E7D32')}
-<g id="cart1"><path d="M170 120H250L238 166H182Z" fill="#fff" stroke="#546E7A" stroke-width="3" stroke-linejoin="round"/><path d="M190 120L194 166M210 120V166M230 120L226 166M176 143H244" stroke="#90A4AE" stroke-width="1.5"/><path d="M170 120L150 85" stroke="#546E7A" stroke-width="4" stroke-linecap="round"/><path d="M143 84H158" stroke="#37474F" stroke-width="6" stroke-linecap="round"/><circle cx="192" cy="182" r="7" fill="#37474F"/><circle cx="228" cy="182" r="7" fill="#37474F"/></g></defs>
-<rect width="400" height="260" fill="url(#g1)"/><rect y="189" width="400" height="71" fill="#CFD8DC"/><line x1="0" y1="189" x2="400" y2="189" stroke="#90A4AE" stroke-width="2"/>
-<use href="#cart1" transform="translate(120 0)" opacity=".28"/>
-<g>${AT('translate',MV(u=>`${(120*ez(u)).toFixed(1)} 0`),D)}${FADE(D)}
-<use href="#cart1"/>
-${[192,228].map(x=>`<g transform="translate(${x} 182)"><g>${AT('rotate',MV(u=>`${(120*ez(u)/7*57.3).toFixed(0)} 0 0`),D)}<path d="M-6 0H6M0 -6V6" stroke="#CFD8DC" stroke-width="1.8"/></g></g>`).join('')}
-<circle cx="106" cy="40" r="11" fill="#7E57C2"/><path d="M108 52L116 120M110 68L143 84" stroke="#5E35B1" stroke-width="5" stroke-linecap="round" fill="none"/>
-<line x1="116" y1="120" x2="104" y2="189" stroke="#5E35B1" stroke-width="5" stroke-linecap="round">${AN('x2',SW(104,128,6,.66,117),D)}</line>
-<line x1="116" y1="120" x2="131" y2="189" stroke="#5E35B1" stroke-width="5" stroke-linecap="round">${AN('x2',SW(131,107,6,.66,118),D)}</line>
-<line x1="128" y1="47" x2="205" y2="47" stroke="#607D8B" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M128 47L147.5 81" stroke="#D32F2F" stroke-width="5" marker-end="url(#m1)"/>
-<path d="M160 47A32 32 0 0 1 144 74.7" fill="none" stroke="#37474F" stroke-width="2.5"/>
-<text x="168" y="70" fill="#37474F" class="hl">θ = 60°</text><text x="136" y="30" fill="#B71C1C" class="hl">F = 20 N</text></g>
-<path d="M170 189V228M290 189V228" stroke="#607D8B" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M172 222H288" stroke="#2E7D32" stroke-width="3" marker-start="url(#m1b)" marker-end="url(#m1d)"/>
-<text x="230" y="250" text-anchor="middle" fill="#1B5E20">d = 5 m</text>`)};
-
-/* 2 الطاقة الكامنة: عامل يرفع صندوقا إلى رف */
-SC[1]=()=>{const D=9;
- const plat=[[0,0],[.08,0],[.6,-136],[.9,-136],[.9001,0],[1,0]];
- const slide=[[0,0],[.6,0],[.74,60],[.9,60],[.9001,0],[1,0]];
- const walk=[[0,0],[.6,0],[.74,40],[.9,40],[.9001,0],[1,0]];
- const arm=[[0,176],[.6,176],[.74,236],[.9,236],[.9001,176],[1,176]];
- return SV('عامل يقف على منصة رافعة فيرفع صندوقا كتلته 3 كيلوجرام ارتفاعا مقداره 4 أمتار ليضعه على رف',`
-<defs>${A('m2b','#4E342E')}${A('m2g','#B71C1C')}</defs>
-<rect width="400" height="260" fill="#FFF4E0"/><rect x="236" y="0" width="164" height="225" fill="#FBE3BD"/>
-<rect y="225" width="400" height="35" fill="#D7B98E"/><line y1="225" x2="400" y2="225" stroke="#A98254" stroke-width="3"/>
-<rect x="234" y="85" width="156" height="10" rx="2" fill="#8D6E63"/><path d="M270 95V125L292 95ZM350 95V125L372 95Z" fill="#6D4C41"/>
-<path d="M120 60V225M230 60V225" stroke="#90A4AE" stroke-width="5"/><path d="M114 60H236" stroke="#78909C" stroke-width="6"/>
-<g>${AT('translate',plat.map(p=>[p[0],`0 ${p[1]}`]),D)}${FADE(D)}
-<rect x="118" y="221" width="116" height="5" rx="2" fill="#546E7A"/>
-<g>${AT('translate',walk.map(p=>[p[0],`${p[1]} 0`]),D)}<circle cx="145" cy="160" r="9" fill="#FB8C00"/><path d="M145 170V196M145 196L138 221M145 196L152 221" stroke="#6D4C41" stroke-width="5" stroke-linecap="round" fill="none"/>
-<line x1="145" y1="178" x2="176" y2="200" stroke="#6D4C41" stroke-width="5" stroke-linecap="round">${AN('x2',arm,D)}</line></g>
-<g>${AT('translate',slide.map(p=>[p[0],`${p[1]} 0`]),D)}<g stroke="#E65100" stroke-width="3"><rect x="176" y="185" width="40" height="36" fill="#FFB74D"/><path d="M196 185V221M176 203H216" stroke="#FFE0B2"/></g>
-<text x="196" y="176" text-anchor="middle" fill="#4E342E" class="hl">3 kg</text></g></g>
-<path d="M300 225V85M280 225H320M280 85H320" stroke="#4E342E" stroke-width="2" fill="none"/><path d="M300 221V89" stroke="#4E342E" stroke-width="3" marker-start="url(#m2b)" marker-end="url(#m2b)"/>
-<text x="306" y="160" fill="#4E342E" class="hl">h = 4 m</text>
-<path d="M60 70V130" stroke="#B71C1C" stroke-width="5" marker-end="url(#m2g)"/><text x="60" y="156" text-anchor="middle" fill="#B71C1C" class="hl">g = 10 m/s²</text>`)};
-
-/* 3 القدرة: مصعد يؤدي شغلا خلال زمن */
-SC[2]=()=>{const D=7;const up=[[0,0],[.08,0],[.75,-130],[.92,-130],[.9201,0],[1,0]];
- return SV('مصعد يرفع حمولة ومؤشر يبين الشغل المنجز 900 جول مع ساعة تبين مرور 15 ثانية',`
-<defs>${A('m3','#FFD54F')}</defs>
-<rect width="400" height="260" fill="#263238"/>
-<rect x="50" y="20" width="120" height="225" rx="6" fill="#37474F" stroke="#78909C" stroke-width="3"/>
-<rect x="95" y="16" width="30" height="10" rx="3" fill="#B0BEC5"/>
-<line x1="110" y1="26" x2="110" y2="170" stroke="#CFD8DC" stroke-width="3">${AN('y2',[[0,170],[.08,170],[.75,40],[.92,40],[.9201,170],[1,170]],D)}</line>
-<g>${AT('translate',up.map(p=>[p[0],`0 ${p[1]}`]),D)}<rect x="70" y="170" width="80" height="64" rx="4" fill="#4DB6AC" stroke="#B2DFDB" stroke-width="3"/><path d="M110 170V234" stroke="#B2DFDB" stroke-width="2"/><rect x="82" y="200" width="22" height="20" fill="#FFD54F" opacity=".9"/><rect x="116" y="200" width="22" height="20" fill="#FFD54F" opacity=".9"/></g>
-<circle cx="285" cy="92" r="46" fill="#ECEFF1" stroke="#FFD54F" stroke-width="5"/>
-<circle cx="285" cy="92" r="23" fill="none" stroke="#FFB300" stroke-width="46" stroke-opacity=".55" stroke-dasharray="0 144.5" transform="rotate(-90 285 92)">${AN('stroke-dasharray',[[0,'0 144.5'],[.08,'0 144.5'],[.75,'36.1 108.4'],[.92,'36.1 108.4'],[.9201,'0 144.5'],[1,'0 144.5']],D)}</circle>
-<g stroke="#455A64" stroke-width="2.5"><path d="M285 52v8M285 124v8M245 92h8M317 92h8"/></g>
-<g><path d="M285 92V56" stroke="#263238" stroke-width="4" stroke-linecap="round">${AT('rotate',[[0,'0 285 92'],[.08,'0 285 92'],[.75,'90 285 92'],[.92,'90 285 92'],[.9201,'0 285 92'],[1,'0 285 92']],D)}</path></g>
-<circle cx="285" cy="92" r="5" fill="#263238"/>
-<text x="285" y="164" text-anchor="middle" fill="#fff">t = 15 s</text>
-<text x="285" y="190" text-anchor="middle" fill="#FFD54F">W = 900 J</text>
-<rect x="215" y="204" width="140" height="16" rx="8" fill="#455A64"/><rect x="215" y="204" width="0" height="16" rx="8" fill="#FFD54F">${AN('width',[[0,0],[.08,0],[.75,140],[.92,140],[.9201,0],[1,0]],D)}</rect>`)};
-
-/* 4 كبلر: كوكبان بدوران وفق قانون الأزمنة الدورية */
-SC[3]=()=>{const TB=3,TA=+(3*Math.pow(3,1.5)).toFixed(2);
- const pl=(r,ang,col,rad,dur,letter,lc)=>{const x=200+r*Math.cos(ang),y=130+r*Math.sin(ang);return `<g>${ROT(200,130,dur)}<line x1="200" y1="130" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="2.5" opacity=".8"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${col}"/><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="${dur}s" repeatCount="indefinite"/><text y="5" text-anchor="middle" fill="${lc}" font-size="${rad+3}">${letter}</text></g></g></g>`};
- return SV('نجم يدور حوله كوكبان A وB، نصف قطر مدار A يساوي ثلاثة أمثال نصف قطر مدار B، ويدور B أسرع من A',`
-<defs><radialGradient id="st4"><stop offset="0" stop-color="#FFE082"/><stop offset=".45" stop-color="#FFC83D"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs>
-<rect width="400" height="260" fill="#0B1437"/>
-<g fill="#fff" opacity=".7"><circle cx="30" cy="30" r="1.5"/><circle cx="370" cy="50" r="1.5"/><circle cx="350" cy="220" r="1.5"/><circle cx="40" cy="230" r="1.5"/><circle cx="330" cy="20" r="1"/><circle cx="20" cy="130" r="1"/><circle cx="385" cy="140" r="1"/></g>
-<circle cx="200" cy="130" r="120" fill="none" stroke="#7B8AC9" stroke-width="2" stroke-dasharray="6 6"/><circle cx="200" cy="130" r="40" fill="none" stroke="#7B8AC9" stroke-width="2" stroke-dasharray="6 6"/>
-<circle cx="200" cy="130" r="30" fill="url(#st4)"><animate attributeName="r" values="28;33;28" dur="3s" repeatCount="indefinite"/></circle><circle cx="200" cy="130" r="13" fill="#FFC83D"/>
-${pl(40,-.6,'#4DD0E1',9,TB,'B','#07313A')}${pl(120,2.5,'#F48FB1',12,TA,'A','#4A0E2B')}
-<g transform="translate(14 214)"><path d="M0 0H40" stroke="#80DEEA" stroke-width="4"/><text x="48" y="5" fill="#B2EBF2" class="hd" font-size="14">r<tspan dy="3" font-size="10">B</tspan></text>
-<path d="M0 24H120" stroke="#F8BBD0" stroke-width="4"/><text x="128" y="29" fill="#F8BBD0" class="hd" font-size="14">r<tspan dy="3" font-size="10">A</tspan></text></g>
-<text x="392" y="248" text-anchor="end" fill="#fff">r<tspan dy="3" font-size="10">A</tspan><tspan dy="-3"> = 3 r</tspan><tspan dy="3" font-size="10">B</tspan></text>`)};
-
-/* 5 الجذب الكوني: جسمان يقتربان إلى نصف المسافة */
-SC[4]=()=>{const D=7;const E=[[0,0],[.12,0],[.55,1],[.8,1],[.95,0],[1,0]];
- const lerp=(a,b)=>E.map(p=>[p[0],+(a+(b-a)*p[1]).toFixed(2)]);
- const x1=lerp(70,130),x2=lerp(310,250),la=lerp(14,56);
- const a1e=E.map(p=>[p[0],+(70+14+(130+56-70-14)*p[1]).toFixed(2)]);
- const a2e=E.map(p=>[p[0],+(310-14+(250-56-310+14)*p[1]).toFixed(2)]);
- return SV('جسمان كتلتاهما ثابتتان يقتربان حتى تصبح المسافة بين مركزيهما نصف المسافة الأصلية فتزداد قوة التجاذب',`
-<defs><radialGradient id="a5" cx=".35" cy=".3"><stop offset="0" stop-color="#B39DDB"/><stop offset="1" stop-color="#5E35B1"/></radialGradient><radialGradient id="b5" cx=".35" cy=".3"><stop offset="0" stop-color="#80CBC4"/><stop offset="1" stop-color="#00796B"/></radialGradient>${A('m5','#D81B60')}${A('m5b','#37474F')}</defs>
-<rect width="400" height="260" fill="#EDE7F6"/><line x1="12" y1="150" x2="388" y2="150" stroke="#D1C7EA" stroke-width="2"/>
-<circle cx="70" cy="150" r="18" fill="url(#a5)">${AN('cx',lerp(70,130),D)}</circle><circle cx="310" cy="150" r="24" fill="url(#b5)">${AN('cx',lerp(310,250),D)}</circle>
-<text x="70" y="156" text-anchor="middle" fill="#fff" font-size="14">m₁${AN('x',lerp(70,130),D)}</text><text x="310" y="156" text-anchor="middle" fill="#fff" font-size="14">m₂${AN('x',lerp(310,250),D)}</text>
-<line x1="70" y1="112" x2="84" y2="112" stroke="#D81B60" stroke-width="4" marker-end="url(#m5)">${AN('x1',lerp(70,130),D)}${AN('x2',a1e,D)}</line>
-<line x1="310" y1="112" x2="296" y2="112" stroke="#D81B60" stroke-width="4" marker-end="url(#m5)">${AN('x1',lerp(310,250),D)}${AN('x2',a2e,D)}</line>
-<text x="70" y="98" fill="#AD1457">F${AN('x',lerp(70,130),D)}</text><text x="310" y="98" fill="#AD1457">F${AN('x',lerp(310,250),D)}</text>
-<line x1="70" y1="170" x2="70" y2="210" stroke="#607D8B" stroke-width="1.5" stroke-dasharray="4 3">${AN('x1',lerp(70,130),D)}${AN('x2',lerp(70,130),D)}</line><line x1="310" y1="176" x2="310" y2="210" stroke="#607D8B" stroke-width="1.5" stroke-dasharray="4 3">${AN('x1',lerp(310,250),D)}${AN('x2',lerp(310,250),D)}</line>
-<line x1="70" y1="206" x2="310" y2="206" stroke="#37474F" stroke-width="3" marker-start="url(#m5b)" marker-end="url(#m5b)">${AN('x1',lerp(70,130),D)}${AN('x2',lerp(310,250),D)}</line>
-<text x="190" y="196" text-anchor="middle" fill="#263238" class="hl">r</text>
-<text x="190" y="240" text-anchor="middle" fill="#5E35B1" class="ar">المسافة بين المركزين</text>`)};
-
-/* 6 تسارع الجاذبية: الأرض وموضعان */
-SC[5]=()=>{const D=4.5;const G=()=>[[0,0],[.1,0],[.5,1],[.88,1],[.9,0],[1,0]];
- const g=(a,b)=>G().map(p=>[p[0],+(a+(b-a)*p[1]).toFixed(1)]);
- return SV('الأرض وجسم يبعد عن مركزها مسافة 2RE ونقطة على السطح، ويظهر أن متجه تسارع الجاذبية عند الموضع الأبعد أقصر بكثير',`
-<defs><radialGradient id="e6" cx=".35" cy=".3"><stop offset="0" stop-color="#81D4FA"/><stop offset="1" stop-color="#0277BD"/></radialGradient>${A('m6','#FFD54F')}${A('m6b','#B0BEC5')}</defs>
-<rect width="400" height="260" fill="#0F1B3D"/>
-<g fill="#fff" opacity=".7"><circle cx="30" cy="30" r="1.5"/><circle cx="370" cy="40" r="1.5"/><circle cx="360" cy="200" r="1.5"/><circle cx="25" cy="210" r="1"/><circle cx="320" cy="90" r="1"/></g>
-<circle cx="130" cy="125" r="60" fill="url(#e6)"/><g><animateTransform attributeName="transform" type="rotate" from="0 130 125" to="360 130 125" dur="40s" repeatCount="indefinite"/><path d="M95 105C105 90 125 95 128 108 120 122 100 126 95 105ZM140 135C152 128 168 140 162 154 150 162 138 150 140 135Z" fill="#66BB6A" opacity=".9"/></g>
-<circle cx="130" cy="125" r="3" fill="#fff"/><path d="M130 125L190 125" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
-<circle cx="130" cy="65" r="7" fill="#FFD54F"/><line x1="130" y1="73" x2="130" y2="73" stroke="#FFD54F" stroke-width="4" marker-end="url(#m6)">${AN('y2',g(73,121),D)}</line>
-<text x="146" y="54" fill="#FFE082" class="hd ar">نقطة على السطح</text><text x="142" y="96" fill="#FFE082" class="hd">g</text>
-<g transform="translate(250 125)"><rect x="-6" y="-6" width="12" height="12" fill="#CFD8DC"/><rect x="-22" y="-3" width="14" height="6" fill="#42A5F5"/><rect x="8" y="-3" width="14" height="6" fill="#42A5F5"/></g>
-<line x1="232" y1="125" x2="232" y2="125" stroke="#FFD54F" stroke-width="4" marker-end="url(#m6)">${AN('x2',g(232,208),D)}</line><text x="250" y="96" text-anchor="middle" fill="#FFE082" class="hd ar">الجسم</text><text x="214" y="116" fill="#FFE082" class="hd">g′</text>
-<path d="M130 185V232M190 125V210M250 140V232" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M132 205H188" stroke="#B0BEC5" stroke-width="3" marker-start="url(#m6b)" marker-end="url(#m6b)"/><path d="M132 228H248" stroke="#B0BEC5" stroke-width="3" marker-start="url(#m6b)" marker-end="url(#m6b)"/>
-<text x="160" y="198" text-anchor="middle" fill="#fff" class="hd">R<tspan dy="3" font-size="10">E</tspan></text><text x="190" y="222" text-anchor="middle" fill="#fff" class="hd">2R<tspan dy="3" font-size="10">E</tspan></text>`)};
-
-/* 7 الأقمار الصناعية: قمران بسرعتين مختلفتين */
-SC[6]=()=>{const T1=2.5,T2=20;
- const sat='<rect x="-6" y="-6" width="12" height="12" fill="#455A64"/><rect x="-21" y="-3.5" width="13" height="7" fill="#1E88E5"/><rect x="8" y="-3.5" width="13" height="7" fill="#1E88E5"/>';
- return SV('الأرض وقمران في مدارين دائريين، نصف قطر المدار الثاني أربعة أمثال الأول، ويدور القمر الأول أسرع',`
-<defs>${A('m7','#D84315')}</defs>
-<rect width="400" height="260" fill="#E0F2F1"/>
-<circle cx="150" cy="130" r="120" fill="none" stroke="#00796B" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="150" cy="130" r="30" fill="none" stroke="#00796B" stroke-width="2.5" stroke-dasharray="7 6"/>
-<circle cx="150" cy="130" r="14" fill="#1E88E5"/><path d="M143 126C146 121 152 122 153 127 149 132 144 132 143 126Z" fill="#81C784"/>
-<g>${ROT(150,130,T1)}<path d="M150 130V100" stroke="#37474F" stroke-width="2.5"/><g transform="translate(150 100)">${sat}</g><path d="M163 100H199" stroke="#D84315" stroke-width="4.5" marker-end="url(#m7)"/></g>
-<g>${ROT(150,130,T2)}<path d="M150 130L253.9 70" stroke="#37474F" stroke-width="2.5"/><g transform="translate(253.9 70)">${sat}</g><path d="M263 83L272 98.6" stroke="#D84315" stroke-width="4.5" marker-end="url(#m7)"/></g>
-<g transform="translate(305 196)"><path d="M0 0H36" stroke="#D84315" stroke-width="4.5" marker-end="url(#m7)"/><text x="46" y="5" fill="#BF360C" class="hl">v<tspan dy="3" font-size="10">1</tspan></text>
-<path d="M0 26H18" stroke="#D84315" stroke-width="4.5" marker-end="url(#m7)"/><text x="46" y="31" fill="#BF360C" class="hl">v<tspan dy="3" font-size="10">2</tspan></text></g>
-<text x="392" y="248" text-anchor="end" fill="#004D40">r<tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> = 4 r</tspan><tspan dy="3" font-size="10">1</tspan></text>`)};
-
-/* 8 الإزاحة الزاوية: عجلة دراجة تدور 2 راديان */
-SC[7]=()=>{const D=7;const R=(deg)=>[[0,'0 200 135'],[.08,'0 200 135'],[.68,`${deg} 200 135`],[.92,`${deg} 200 135`],[.9201,'0 200 135'],[1,'0 200 135']];
- const DA=(a,b)=>AN('stroke-dasharray',[[0,a],[.08,a],[.68,b],[.92,b],[.9201,a],[1,a]],D);
- return SV('عجلة دراجة نصف قطرها 4 أمتار تدور فتقطع نقطة على حافتها قوسا طوله 8 أمتار، وتظهر الزاوية المقابلة للقوس',`
-<rect width="400" height="260" fill="#FDEFF4"/>
-<circle cx="200" cy="135" r="80" fill="#fff" fill-opacity=".6" stroke="#3E2A44" stroke-width="10"/>
-<g>${AT('rotate',R(-114.6),D)}
-<circle cx="200" cy="135" r="67" fill="none" stroke="#C9B6CF" stroke-width="2"/>
-<g stroke="#B79DBF" stroke-width="1.5"><path d="M200 68V202M133 135H267M152.6 87.6L247.4 182.4M247.4 87.6L152.6 182.4M166.5 74.4L233.5 195.6M233.5 74.4L166.5 195.6M133.4 101.5L266.6 168.5M266.6 101.5L133.4 168.5"/></g></g>
-<circle cx="200" cy="135" r="8" fill="#3E2A44"/>
-<path d="M200 135H280" stroke="#37474F" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="280" cy="135" r="6" fill="#fff" stroke="#D81B60" stroke-width="3"/>
-<path d="M280 135A80 80 0 0 0 166.7 62.3" pathLength="1" fill="none" stroke="#D81B60" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 1">${DA('0 1','1 1')}</path>
-<path d="M230 135A30 30 0 0 0 187.5 107.7" pathLength="1" fill="none" stroke="#1565C0" stroke-width="3.5" stroke-dasharray="0 1">${DA('0 1','1 1')}</path>
-<g>${AT('rotate',R(-114.6),D)}<path d="M200 135L280 135" stroke="#37474F" stroke-width="2.5"/><circle cx="280" cy="135" r="6.5" fill="#D81B60"/></g>
-<g>${AN('opacity',[[0,0],[.6,0],[.7,1],[.92,1],[.9201,0],[1,0]],D)}<text x="211" y="124" fill="#1565C0" class="hl">θ</text><text x="240" y="154" text-anchor="middle" fill="#263238" class="hl">r = 4 m</text><text x="262" y="46" fill="#AD1457" class="hl">d = 8 m</text></g>`)};
-
-/* 9 السرعة الزاوية: مروحة تدور 18 راديان خلال 3 ثوان */
-SC[8]=()=>{const bl='<ellipse cx="200" cy="88" rx="15" ry="30"/>';
- return SV('مروحة تدور بسرعة زاوية ثابتة فتقطع 18 راديان خلال 3 ثوان، وساعة إيقاف تقيس الزمن',`
-<defs>${A('m9','#0277BD')}</defs>
-<rect width="400" height="260" fill="#E3F2FD"/>
-<rect x="195" y="150" width="10" height="78" fill="#78909C"/><rect x="165" y="226" width="70" height="12" rx="5" fill="#546E7A"/>
-<circle cx="200" cy="120" r="72" fill="#fff" fill-opacity=".5" stroke="#90A4AE" stroke-width="3"/><circle cx="200" cy="120" r="48" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
-<g>${ROT(200,120,1.047)}<g fill="#4FC3F7" stroke="#0277BD" stroke-width="2">${bl}<g transform="rotate(90 200 120)">${bl}</g><g transform="rotate(180 200 120)">${bl}</g><g transform="rotate(270 200 120)">${bl}</g></g><circle cx="200" cy="64" r="5" fill="#D84315"/></g>
-<circle cx="200" cy="120" r="12" fill="#0277BD"/>
-<path d="M120.3 74A92 92 0 0 1 279.7 74" fill="none" stroke="#0277BD" stroke-width="4.5" marker-end="url(#m9)"/>
-<text x="200" y="18" text-anchor="middle" fill="#01579B" class="hl">Δθ = 18 rad</text>
-<rect x="326" y="52" width="14" height="8" rx="2" fill="#546E7A"/><circle cx="333" cy="94" r="30" fill="#fff" stroke="#546E7A" stroke-width="5"/>
-<g stroke="#90A4AE" stroke-width="2"><path d="M333 68v5M333 115v5M307 94h5M354 94h5"/></g>
-<g><path d="M333 94V72" stroke="#D84315" stroke-width="3.5" stroke-linecap="round">${ROT(333,94,3)}</path></g><circle cx="333" cy="94" r="3.5" fill="#37474F"/>
-<text x="333" y="148" text-anchor="middle" fill="#01579B">Δt = 3 s</text>`)};
-
-/* 10 التسارع الزاوي: عجلة تزداد سرعتها من 4 إلى 16 rad/s خلال 3 s */
-SC[9]=()=>{const D=4.5,n=30,deg=t=>(t<=3?4*t+2*t*t:30+16*(t-3))*57.2958;
- const rr=[];for(let i=0;i<=n;i++){const u=.9*i/n,t=u/.9*4.05;rr.push([u,`${deg(t).toFixed(1)} 200 100`])}
- rr.push([.9001,'0 200 100'],[1,'0 200 100']);
- const w=t=>(t<=3?4+4*t:16)/16*320;const bw=[];for(let i=0;i<=n;i++){const u=.9*i/n;bw.push([u,w(u/.9*4.05).toFixed(1)])}bw.push([.9001,80],[1,80]);
- return SV('عجلة تزداد سرعتها الزاوية تدريجيا من 4 راديان لكل ثانية إلى 16 راديان لكل ثانية خلال 3 ثوان، ويبين شريط السرعة هذا التغير',`
-<defs></defs>
-<rect width="400" height="260" fill="#F1F8E9"/>
-<g>${FADE(D)}<circle cx="200" cy="100" r="60" fill="#fff" stroke="#33691E" stroke-width="9"/>
-<g>${AT('rotate',rr,D)}<g stroke="#8BC34A" stroke-width="3"><path d="M200 100V48M200 100L249.5 83.9M200 100L219.4 159.9M200 100L180.6 159.9M200 100L150.5 83.9"/></g><circle cx="200" cy="52" r="5" fill="#D84315"/></g>
-<circle cx="200" cy="100" r="9" fill="#33691E"/></g>
-<rect x="40" y="188" width="320" height="16" rx="8" fill="#DCEDC8"/><rect x="40" y="188" width="80" height="16" rx="8" fill="#689F38">${AN('width',bw,D)}</rect>
-<path d="M120 182V210M360 182V210" stroke="#33691E" stroke-width="2"/>
-<text x="120" y="228" text-anchor="middle" fill="#33691E" class="hl">ω<tspan dy="3" font-size="10">i</tspan><tspan dy="-3"> = 4 rad/s</tspan></text>
-<text x="360" y="228" text-anchor="end" fill="#33691E" class="hl">ω<tspan dy="3" font-size="10">f</tspan><tspan dy="-3"> = 16 rad/s</tspan></text>
-<text x="40" y="176" fill="#5D4037" class="hl">Δt = 3 s</text>`)};
-
-/* 11 العزم: مفتاح ربط يدور حول الصامولة */
-SC[10]=()=>{const D=5,P=[[0,0],[.1,0],[.5,-14],[.72,-14],[.95,0],[1,0]];
- const rv=(neg)=>P.map(p=>[p[0],`${neg?-p[1]:p[1]} ${neg?'0 0':'90 150'}`]);
- const LB=(x,y,cls,fill,html)=>`<g transform="translate(${x} ${y})"><g>${AT('rotate',rv(true),D)}<text class="${cls}" fill="${fill}">${html}</text></g></g>`;
- return SV('مفتاح ربط طوله 0.3 متر يدور حول محور الصامولة بتأثير قوة 20 نيوتن تصنع زاوية 30 درجة مع المفتاح',`
-<defs>${A('m11','#D32F2F')}${A('m11b','#37474F')}</defs>
-<rect width="400" height="260" fill="#E8EEF7"/>
-<g>${AT('rotate',rv(false),D)}
-<rect x="90" y="139" width="210" height="22" rx="11" fill="#9FB1C2" stroke="#455A64" stroke-width="3"/>
-<circle cx="90" cy="150" r="34" fill="#8296A8" stroke="#455A64" stroke-width="3"/>
-<polygon points="107,150 98.5,164.7 81.5,164.7 73,150 81.5,135.3 98.5,135.3" fill="#FFB74D" stroke="#E65100" stroke-width="3"/>
-<line x1="300" y1="150" x2="362" y2="150" stroke="#607D8B" stroke-width="2.5" stroke-dasharray="6 4"/>
-<path d="M300 150L360.6 115" stroke="#D32F2F" stroke-width="5" marker-end="url(#m11)"/><circle cx="300" cy="150" r="4.5" fill="#D32F2F"/>
-<path d="M340 150A40 40 0 0 0 334.6 130" fill="none" stroke="#37474F" stroke-width="2.5"/>
-<path d="M90 188V204M300 166V204" stroke="#607D8B" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M92 200H298" stroke="#37474F" stroke-width="3" marker-start="url(#m11b)" marker-end="url(#m11b)"/>
-${LB(326,172,'hl','#37474F','θ = 30°')}${LB(318,100,'hl','#B71C1C','F = 20 N')}${LB(195,192,'hl','#263238','r = 0.3 m').replace('<text','<text text-anchor="middle"')}
-</g>
-<circle cx="90" cy="150" r="4.5" fill="#263238"/>
-<path d="M90 100V132" stroke="#37474F" stroke-width="2.5" marker-end="url(#m11b)"/><text x="90" y="92" text-anchor="middle" fill="#263238" class="ar hl">محور الدوران</text>`)};
-
-/* 12 الزخم: شاحنة وسيارة في الاتجاه نفسه */
-SC[11]=()=>{const D=6;const lin=dx=>MV(u=>`${(dx*u).toFixed(1)} 0`);
- const wh=(x,y,r,dx)=>`<g transform="translate(${x} ${y})"><g>${AT('rotate',MV(u=>`${(dx*u/r*57.3).toFixed(0)} 0 0`),D)}<circle r="${r}" fill="#263238"/><path d="M${-r+2} 0H${r-2}M0 ${-r+2}V${r-2}" stroke="#90A4AE" stroke-width="1.5"/></g></g>`;
- return SV('شاحنة كتلتها 1200 كيلوجرام بسرعة 5 م/ث وسيارة كتلتها 800 كيلوجرام بسرعة 8 م/ث تتحركان في الاتجاه نفسه، ويظهر شريطان للمقارنة بين زخميهما',`
-<defs><linearGradient id="g12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3CC"/><stop offset="1" stop-color="#FFF7EE"/></linearGradient>${A('m12','#FFE082')}</defs>
-<rect width="400" height="260" fill="url(#g12)"/><rect y="44" width="400" height="124" fill="#78909C"/><path d="M0 106H400" stroke="#ECEFF1" stroke-width="3" stroke-dasharray="22 14"/>
-<g>${AT('translate',lin(50),D)}${FADE(D)}
-<rect x="36" y="52" width="96" height="36" rx="4" fill="#5C6BC0"/><path d="M132 58H152L164 72V88H132Z" fill="#3949AB"/><path d="M138 62H150L157 72H138Z" fill="#C5CAE9"/>
-${wh(56,92,8,50)}${wh(96,92,8,50)}${wh(148,92,8,50)}
-<text x="84" y="76" text-anchor="middle" fill="#fff" font-size="13">1200 kg</text>
-<path d="M170 70H216" stroke="#FFE082" stroke-width="4" marker-end="url(#m12)"/><text x="192" y="62" text-anchor="middle" fill="#fff" class="hd" font-size="13">5 m/s</text></g>
-<g>${AT('translate',lin(80),D)}${FADE(D)}
-<path d="M44 152Q42 138 62 136L78 124H112L128 136Q146 138 146 152Z" fill="#EF5350"/><path d="M82 128H96V136H72ZM100 128H110L122 136H100Z" fill="#FFCDD2"/>
-${wh(66,153,9,80)}${wh(124,153,9,80)}
-<text x="95" y="147" text-anchor="middle" fill="#fff" font-size="11">800 kg</text>
-<path d="M152 140H228" stroke="#FFE082" stroke-width="4" marker-end="url(#m12)"/><text x="190" y="132" text-anchor="middle" fill="#fff" class="hd" font-size="13">8 m/s</text></g>
-<text x="62" y="206" text-anchor="end" fill="#3949AB" class="ar">الشاحنة</text><rect x="70" y="192" width="150" height="18" rx="5" fill="#5C6BC0"/>
-<text x="62" y="238" text-anchor="end" fill="#C62828" class="ar">السيارة</text><rect x="70" y="224" width="160" height="18" rx="5" fill="#EF5350"/>
-<text x="70" y="187" fill="#37474F" class="ar">مقارنة الزخم  p</text>`)};
-
-/* 13 كمية الحرارة: تسخين الماء في وعاء */
-SC[12]=()=>{const D=8;const rise=[[0,0],[.08,0],[.7,1],[.9,1],[.9001,0],[1,0]];
- const v=(a,b)=>rise.map(p=>[p[0],+(a+(b-a)*p[1]).toFixed(1)]);
- const bub=(x,d,o)=>`<circle cx="${x}" cy="186" r="3.2" fill="#fff" fill-opacity=".85">${AN('cy',[[0,186],[1,126]],d).replace('repeatCount','begin="'+o+'s" repeatCount')}${AN('opacity',[[0,0],[.2,1],[.8,1],[1,0]],d).replace('repeatCount','begin="'+o+'s" repeatCount')}</circle>`;
- return SV('وعاء من الألمنيوم فيه ماء يسخن فوق لهب فترتفع درجة حرارته من 20 إلى 50 درجة سيليزية ويظهر ميزان الحرارة يرتفع',`
-<defs>${A('m13','#E65100')}</defs>
-<rect width="400" height="260" fill="#FFF4E6"/><rect y="236" width="400" height="24" fill="#E7D3B7"/><line y1="236" x2="400" y2="236" stroke="#BFA27A" stroke-width="3"/>
-<path d="M125 214L112 236M185 214L198 236M125 214H185" stroke="#546E7A" stroke-width="4" stroke-linecap="round" fill="none"/>
-<rect x="147" y="222" width="16" height="14" rx="2" fill="#455A64"/>
-<g transform="translate(155 222)"><g>${AT('scale',[[0,'1 1'],[.25,'1.08 .9'],[.5,'.94 1.1'],[.75,'1.06 .94'],[1,'1 1']],.7)}<path d="M0 0C-13 -10 -9 -22 0 -34C9 -22 13 -10 0 0Z" fill="#FF8F00"/><path d="M0 0C-6 -6 -4 -13 0 -20C4 -13 6 -6 0 0Z" fill="#FFE082"/></g></g>
-<path d="M96 100H214V182Q214 196 200 196H110Q96 196 96 182Z" fill="#CFD8DC" stroke="#78909C" stroke-width="3"/><path d="M96 100H84M214 100H226" stroke="#78909C" stroke-width="5" stroke-linecap="round"/>
-<rect x="102" y="122" width="106" height="68" rx="6" fill="#4FC3F7" fill-opacity=".85"><animate attributeName="fill" values="#4FC3F7;#4FC3F7;#4DD0E1;#4FC3F7" dur="${D}s" repeatCount="indefinite"/></rect>
-${bub(125,1.8,0)}${bub(155,2.3,.6)}${bub(185,2,1.1)}
-<text x="155" y="168" text-anchor="middle" fill="#01579B" class="hl">2 kg</text>
-<g>${AN('opacity',[[0,0],[.5,0],[.75,.9],[.9,.9],[.9001,0],[1,0]],D)}<path d="M135 92C128 80 142 76 135 62M155 92C148 80 162 76 155 62M175 92C168 80 182 76 175 62" stroke="#90A4AE" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-<g>${AN('opacity',[[0,.3],[.5,1],[1,.3]],1.2)}<path d="M56 220V150" stroke="#E65100" stroke-width="5" marker-end="url(#m13)"/><text x="68" y="190" fill="#BF360C" class="hl" font-size="20">Q</text></g>
-<rect x="293" y="56" width="14" height="156" rx="7" fill="#fff" stroke="#546E7A" stroke-width="3"/><circle cx="300" cy="222" r="13" fill="#fff" stroke="#546E7A" stroke-width="3"/>
-<circle cx="300" cy="222" r="8" fill="#E53935"/><rect x="297" y="200" width="6" height="12" fill="#E53935">${AN('y',v(200,80),D)}${AN('height',v(12,132),D)}</rect>
-<g stroke="#546E7A" stroke-width="2">${[20,30,40,50].map(t=>`<path d="M281 ${200-4*(t-20)}H291"/>`).join('')}</g>
-<text x="276" y="205" text-anchor="end" fill="#37474F" font-size="14" class="hl">20 °C</text><text x="276" y="85" text-anchor="end" fill="#37474F" font-size="14" class="hl">50 °C</text>`)};
-
-/* 14 قانون نيوتن الثاني: عربة تتسارع نحو اليمين */
-SC[13]=()=>{const D=6;const q=dx=>MV(u=>`${(dx*u*u).toFixed(1)} 0`,.68,20);
- const wh=x=>`<g transform="translate(${x} 178)"><g>${AT('rotate',MV(u=>`${(140*u*u/12*57.3).toFixed(0)} 0 0`,.68,20),D)}<circle r="12" fill="#37474F"/><path d="M-9 0H9M0 -9V9" stroke="#B0BEC5" stroke-width="2"/></g></g>`;
- return SV('عربة كتلتها 5 كيلوجرام تؤثر فيها قوة 50 نيوتن نحو اليمين وقوة 20 نيوتن نحو اليسار فتتسارع نحو اليمين',`
-<defs>${A('m14r','#00796B')}${A('m14l','#C62828')}${A('m14n','#E65100')}</defs>
-<rect width="400" height="260" fill="#F6ECF8"/><rect y="190" width="400" height="70" fill="#D9C9EA"/><line y1="190" x2="400" y2="190" stroke="#9575CD" stroke-width="3"/>
-<g stroke="#B39DDB" stroke-width="2">${Array.from({length:10},(_,i)=>`<path d="M${i*44+10} 190V200"/>`).join('')}</g>
-<g>${AT('translate',q(140),D)}${FADE(D)}
-<rect x="60" y="112" width="100" height="62" rx="9" fill="#7E57C2" stroke="#4527A0" stroke-width="3"/>${wh(88)}${wh(132)}
-<text x="110" y="150" text-anchor="middle" fill="#fff" font-size="22">5 kg</text>
-<path d="M164 143H244" stroke="#00796B" stroke-width="6" marker-end="url(#m14r)"/><text x="204" y="130" text-anchor="middle" fill="#004D40" class="hl" font-size="18">50 N</text>
-<path d="M56 143H24" stroke="#C62828" stroke-width="6" marker-end="url(#m14l)"/><text x="40" y="130" text-anchor="middle" fill="#B71C1C" class="hl" font-size="18">20 N</text>
-<path d="M92 90H140" stroke="#E65100" stroke-width="5" stroke-dasharray="7 4" marker-end="url(#m14n)"/><text x="116" y="80" text-anchor="middle" fill="#BF360C" class="hl" font-size="15">F<tspan dy="3" font-size="10">net</tspan></text></g>`)};
-
-/* 15 تحويل كلفن إلى فهرنهايت: مقياس حرارة بتدريجين */
-SC[14]=()=>{const D=8;const y=K=>+(230-(K-273)*1.8).toFixed(1);
- const rise=[[0,0],[.1,0],[.65,1],[.9,1],[.9001,0],[1,0]];const lvl=313;
- const v=(a,b)=>rise.map(p=>[p[0],+(a+(b-a)*p[1]).toFixed(1)]);
- const ticks=[273,293,313,333,353,373];
- return SV('مقياس حرارة له تدريجان بالكلفن وبالفهرنهايت، يرتفع الزئبق فيه حتى 313 كلفن عند تسخين سائل في كأس',`
-<defs>${A('m15','#E65100')}</defs>
-<rect width="400" height="260" fill="#EEF6FF"/>
-<path d="M38 126H108V206Q108 216 98 216H48Q38 216 38 206Z" fill="#fff" fill-opacity=".7" stroke="#546E7A" stroke-width="3"/>
-<rect x="42" y="150" width="62" height="62" rx="5" fill="#FFB74D"/>
-<g stroke="#E65100" stroke-width="3" stroke-linecap="round" fill="none">${[58,73,88].map((x,k)=>`<path d="M${x} 112C${x-6} 102 ${x+6} 96 ${x} 86">${AN('opacity',[[0,.2],[.5,1],[1,.2]],1.4).replace('repeatCount','begin="'+(k*.4)+'s" repeatCount')}</path>`).join('')}</g>
-<path d="M112 168H160" stroke="#546E7A" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#m15)"/>
-<rect x="242" y="40" width="16" height="192" rx="8" fill="#fff" stroke="#546E7A" stroke-width="3"/><circle cx="250" cy="244" r="14" fill="#fff" stroke="#546E7A" stroke-width="3"/><circle cx="250" cy="244" r="9" fill="#E53935"/>
-<rect x="245" y="${y(273)}" width="10" height="14" fill="#E53935">${AN('y',v(y(273),y(lvl)),D)}${AN('height',v(14,y(273)-y(lvl)+14),D)}</rect>
-<g stroke="#546E7A" stroke-width="2">${ticks.map(K=>`<path d="M232 ${y(K)}H241M259 ${y(K)}H268"/>`).join('')}</g>
-${ticks.filter(K=>K!==lvl).map(K=>`<text x="228" y="${y(K)+5}" text-anchor="end" fill="#37474F" font-size="14">${K}</text>`).join('')}
-<text x="228" y="${y(lvl)+6}" text-anchor="end" fill="#BF360C" font-size="17" class="hl">313 K</text>
-<text x="272" y="${y(273)+5}" fill="#37474F" font-size="14">32</text><text x="272" y="${y(373)+5}" fill="#37474F" font-size="14">212</text>
-<text x="272" y="${y(lvl)+7}" fill="#BF360C" font-size="19" class="hl">? °F</text>
-<circle cx="250" cy="${y(lvl)}" r="5" fill="#E65100"/>
-<text x="228" y="26" text-anchor="end" fill="#1565C0" font-size="15">K</text><text x="272" y="26" fill="#C62828" font-size="15">°F</text>`)};
-
-/* ===== أدوات المعادلات (اتجاه LTR دائما) ===== */
-const fr=(n,d)=>`<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
-const sq=x=>`<span class="rt"><span class="rs">√</span><span class="rb">${x}</span></span>`;
-const sb=(a,b)=>`<i>${a}</i><sub>${b}</sub>`;
-const pr=x=>`<span class="big">(</span>${x}<span class="big">)</span>`;
-const eq=h=>`<span class="eq" dir="ltr">${h}</span>`;
-const fmt=s=>s.replace(/\{\{(.+?)\}\}/g,'<bdi class="ltr">$1</bdi>');
-
-/* ===== بنك الأسئلة: 15 سؤالا. g = المعطيات (تعبير، ملاحظة اختيارية)، f = القانون ===== */
-const Q=[
-{t:'الشغل',q:'دفعت طالبة عربة تسوق بقوة مقدارها {{20 N}}، فتحركت العربة مسافة {{5 m}}، وكانت الزاوية بين اتجاه القوة والإزاحة 60 درجة. ما مقدار الشغل المبذول؟',
- o:['{{100 J}}','{{50 J}}','{{25 J}}','{{10 J}}'],c:1,
- g:[['<i>F</i> = 20 N'],['<i>d</i> = 5 m'],['<i>θ</i> = 60°']],
- f:eq('<i>W</i> = <i>F</i> × <i>d</i> × cos <i>θ</i>')},
-{t:'شغل الجاذبية والطاقة الكامنة',q:'رفع عامل صندوقًا كتلته {{3 kg}} إلى رف ارتفاعه {{4 m}} عن الأرض. إذا كانت عجلة الجاذبية {{10 m/s²}}، فما مقدار الزيادة في طاقة وضع الصندوق؟',
- o:['{{12 J}}','{{40 J}}','{{120 J}}','{{240 J}}'],c:2,
- g:[['<i>m</i> = 3 kg'],['<i>h</i> = 4 m'],['<i>g</i> = 10 m/s²']],
- f:eq('Δ<i>PE</i> = <i>m</i> × <i>g</i> × <i>h</i>')},
-{t:'القدرة',q:'أنجز جهاز شغلًا مقداره {{900 J}} خلال {{15 s}}. ما قدرته؟',
- o:['{{15 W}}','{{45 W}}','{{60 W}}','{{135 W}}'],c:2,
- g:[['<i>W</i> = 900 J'],['<i>t</i> = 15 s']],
- f:eq(`<i>P</i> = ${fr('<i>W</i>','<i>t</i>')}`)},
-{t:'قانون كبلر الثالث',q:'يدور كوكبان حول نجم، فإذا كان نصف قطر مدار الكوكب A يساوي ثلاثة أمثال نصف قطر مدار الكوكب B، فما قيمة النسبة بين مربعي الزمن الدوريين لهما؟',
- o:['{{3}}','{{9}}','{{18}}','{{27}}'],c:3,
- g:[[`${sb('r','A')} / ${sb('r','B')} = 3`]],
- f:eq(`${pr(fr(sb('T','A'),sb('T','B')))}<sup>2</sup> = ${pr(fr(sb('r','A'),sb('r','B')))}<sup>3</sup>`)},
-{t:'الجذب الكوني',q:'اقترب جسمان من بعضهما، وأصبحت المسافة بين مركزيهما نصف المسافة الأصلية، مع بقاء كتلتيهما ثابتتين. كيف تتغير قوة التجاذب بينهما؟',
- o:['تقل إلى النصف','تتضاعف','تصبح أربعة أمثال','تصبح ثمانية أمثال'],c:2,
- g:[[`${sb('r','2')} = 0.5 ${sb('r','1')}`],[`${sb('m','1')} =`,'ثابتة'],[`${sb('m','2')} =`,'ثابتة']],
- f:eq(`<i>F</i> = <i>G</i> × ${fr(`${sb('m','1')} × ${sb('m','2')}`,'<i>r</i><sup>2</sup>')}`)},
-{t:'تسارع الجاذبية الأرضية',q:'ابتعد جسم عن مركز الأرض حتى أصبح على بُعد يساوي ضعفي نصف قطر الأرض. ما تسارع الجاذبية عند موقعه مقارنة بتسارع الجاذبية عند سطح الأرض؟',
- o:['الضعف','النصف','الربع','أربعة أمثال'],c:2,
- g:[[`<i>r</i> = 2${sb('R','E')}`]],
- f:eq(`<i>g</i> = <i>G</i> × ${fr(sb('m','E'),'<i>r</i><sup>2</sup>')}`)},
-{t:'سرعة الأقمار الصناعية',q:'يدور قمران صناعيان حول الأرض في مدارين دائريين، وكان نصف قطر مدار القمر الثاني أربعة أمثال نصف قطر مدار القمر الأول. ما سرعة القمر الثاني مقارنة بالأول؟',
- o:['أربعة أمثال','الضعف','النصف','الربع'],c:2,
- g:[[`${sb('r','2')} = 4${sb('r','1')}`]],
- f:eq(`<i>v</i> = ${sq(`<i>G</i> × ${fr(sb('m','E'),'<i>r</i>')}`)}`)},
-{t:'الإزاحة الزاوية',q:'تحركت نقطة على حافة عجلة دراجة، فقطعت قوسًا طوله {{8 m}}، وكان نصف قطر العجلة {{4 m}}. ما الإزاحة الزاوية؟',
- o:['{{0.5 rad}}','{{2 rad}}','{{4 rad}}','{{32 rad}}'],c:1,
- g:[['<i>d</i> = 8 m'],['<i>r</i> = 4 m']],
- f:eq(`<i>θ</i> = ${fr('<i>d</i>','<i>r</i>')}`)},
-{t:'السرعة الزاوية',q:'دارت مروحة بزاوية مقدارها {{18 rad}} خلال {{3 s}}. ما سرعتها الزاوية المتوسطة؟',
- o:['{{3 rad/s}}','{{6 rad/s}}','{{15 rad/s}}','{{54 rad/s}}'],c:1,
- g:[['Δ<i>θ</i> = 18 rad'],['Δ<i>t</i> = 3 s']],
- f:eq(`<i>ω</i> = ${fr('Δ<i>θ</i>','Δ<i>t</i>')}`)},
-{t:'التسارع الزاوي',q:'ازدادت السرعة الزاوية لعجلة من {{4 rad/s}} إلى {{16 rad/s}} خلال {{3 s}}. ما تسارعها الزاوي المتوسط؟',
- o:['{{3 rad/s²}}','{{4 rad/s²}}','{{6 rad/s²}}','{{12 rad/s²}}'],c:1,
- g:[[`<i>ω</i><sub>i</sub> = 4 rad/s`],[`<i>ω</i><sub>f</sub> = 16 rad/s`],['Δ<i>t</i> = 3 s']],
- f:eq(`<i>α</i> = ${fr('Δ<i>ω</i>','Δ<i>t</i>')}`)},
-{t:'العزم',q:'استخدم شخص مفتاح ربط طوله {{0.3 m}} لفك صامولة، وأثر بقوة مقدارها {{20 N}}، وكانت الزاوية بين القوة والمفتاح {{30°}}. ما مقدار العزم؟',
- o:['{{1.5 N.m}}','{{3 N.m}}','{{6 N.m}}','{{12 N.m}}'],c:1,
- g:[['<i>F</i> = 20 N'],['<i>r</i> = 0.3 m'],['<i>θ</i> = 30°']],
- f:eq('<i>τ</i> = <i>F</i> × <i>r</i> × sin <i>θ</i>')},
-{t:'الزخم',q:'في طريق سريع، تتحرك شاحنة كتلتها {{1200 kg}} بسرعة {{5 m/s}}، وتتحرك سيارة كتلتها {{800 kg}} بسرعة {{8 m/s}} في الاتجاه نفسه. أيهما تمتلك زخمًا أكبر؟',
- o:['الشاحنة','السيارة','لهما الزخم نفسه','لا يمكن تحديد ذلك'],c:1,
- g:[[`${sb('m','1')} = 1200 kg`],[`${sb('v','1')} = 5 m/s`],[`${sb('m','2')} = 800 kg`],[`${sb('v','2')} = 8 m/s`]],
- f:eq('<i>p</i> = <i>m</i> × <i>v</i>')},
-{t:'كمية الحرارة',q:'سخّنت طالبة في المختبر وعاءً من الألمنيوم كتلته {{0.5 kg}} يحتوي على {{2 kg}} من الماء، فارتفعت درجة حرارة الماء من {{20 °C}} إلى {{50 °C}} خلال {{10 min}}. الحرارة النوعية للماء {{4200 J/kg·°C}}.||احسبي كمية الحرارة (Q) التي اكتسبها الماء.',
- o:['{{8400 J}}','{{252000 J}}','{{420000 J}}','{{168000 J}}'],c:1,
- g:[['<i>m</i> = 2 kg'],['<i>c</i> = 4200 J/kg·°C'],[`${sb('T','i')} = 20 °C`],[`${sb('T','f')} = 50 °C`]],
- f:eq('<i>Q</i> = <i>m</i> × <i>c</i> × Δ<i>T</i>')},
-{t:'قانون نيوتن الثاني',q:'تؤثر قوتان أفقيتان في عربة؛ الأولى {{50 N}} نحو اليمين، والثانية {{20 N}} نحو اليسار. إذا كانت كتلة العربة {{5 kg}}، فما تسارعها؟',
- o:['{{4 m/s²}} نحو اليمين','{{6 m/s²}} نحو اليمين','{{10 m/s²}} نحو اليسار','{{14 m/s²}} نحو اليمين'],c:1,
- g:[[`${sb('F','1')} = 50 N`,'نحو اليمين'],[`${sb('F','2')} = 20 N`,'نحو اليسار'],['<i>m</i> = 5 kg']],
- f:eq(`${sb('F','net')} = <i>m</i> × <i>a</i>`)},
-{t:'التحويل من كلفن إلى فهرنهايت',q:'قاس طالب درجة حرارة {{250 mL}} من سائل في المختبر بعد تسخينه {{5 min}}، فكانت {{313 K}}، بينما كانت درجة حرارة الغرفة {{25 °C}}.||حوّلي درجة حرارة السائل من الكلفن (K) إلى الفهرنهايت (°F).',
- o:['{{40 °F}}','{{72 °F}}','{{104 °F}}','{{313 °F}}'],c:2,
- g:[[`${sb('T','K')} = 313 K`]],
- f:eq(`${sb('T','F')} = 1.8 × (${sb('T','K')} − 273) + 32`)}
+const questions = [
+  {
+    stage: "المرحلة 1: صح أم خطأ",
+    q: "يتكون طيف الانبعاث الذري للعنصر من مدى متصل من الألوان.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "خطأ؛ يتكون طيف الانبعاث الذري للعنصر من خطوط منفصلة مميزة لكل عنصر."
+  },
+  {
+    stage: "المرحلة 1: صح أم خطأ",
+    q: "تتكون الغازات من جسيمات صغيرة جدًا مقارنة بحجم الفراغات التي تفصل بينها.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "صح؛ هذا أحد فروض نظرية الحركة الجزيئية للغازات."
+  },
+  {
+    stage: "المرحلة 2: الروابط والذرة",
+    q: "ما عدد روابط سيجما (σ) وروابط باي (π) في جزيء الأسيتيلين H-C≡C-H؟",
+    options: ["ثلاث روابط سيجما ورابطتا باي", "رابطة سيجما وثلاث روابط باي", "رابطتان سيجما ورابطة باي", "رابطة سيجما وأربع روابط باي"],
+    answer: 0,
+    exp: "الرابطتان C-H تعطيان 2 سيجما، والرابطة الثلاثية C≡C تعطي 1 سيجما + 2 باي، المجموع: 3 سيجما و2 باي."
+  },
+  {
+    stage: "المرحلة 2: الروابط والذرة",
+    q: "الطاقة اللازمة لانتزاع إلكترون من ذرة العنصر في الحالة الغازية تسمى:",
+    options: ["طاقة الرابطة", "طاقة الشبكة البلورية", "طاقة الألفة الإلكترونية", "طاقة التأين"],
+    answer: 3,
+    exp: "هذا هو التعريف الدقيق لطاقة التأين."
+  },
+  {
+    stage: "المرحلة 2: الروابط والذرة",
+    q: "ما نوع التهجين ومقدار الزاوية وشكل الجزيء للماء (H₂O)؟",
+    options: ["sp³، 104.5°، منحني", "sp²، 120°، خطي", "sp³، 109.5°، رباعي الأوجه", "sp، 180°، خطي"],
+    answer: 0,
+    exp: "لوجود زوجين من الإلكترونات غير المرتبطة على الأكسجين، ينحني الجزيء وتصبح الزاوية 104.5° بتهجين sp³."
+  },
+  {
+    stage: "المرحلة 2: الروابط والذرة",
+    q: "طاقة تأين عناصر المجموعة الأولى (الفلزات القلوية):",
+    options: ["منخفضة", "متوسطة", "عالية", "عالية جدًا"],
+    answer: 0,
+    exp: "تفقد عناصر المجموعة الأولى إلكترون التكافؤ بسهولة، لذلك طاقة تأينها منخفضة."
+  },
+  {
+    stage: "المرحلة 3: الغازات والحالات",
+    q: "النموذج الذي يصف سلوك الغازات بالاعتماد على حركة جسيماتها يدعى:",
+    options: ["نظرية الحركة الجزيئية", "نظرية جراهام", "نظرية دالتون الذرية", "نظرية رابطة التكافؤ"],
+    answer: 0,
+    exp: "نظرية الحركة الجزيئية تصف سلوك المادة بالاعتماد على حركة جسيماتها."
+  },
+  {
+    stage: "المرحلة 3: الغازات والحالات",
+    q: "القوة الواقعة على وحدة المساحة تسمى:",
+    options: ["الكثافة", "الحجم", "الضغط", "السعة"],
+    answer: 2,
+    exp: "الضغط يساوي القوة مقسومة على المساحة (P = F/A) ويقاس بوحدة الباسكال (Pa)."
+  },
+  {
+    stage: "المرحلة 3: الغازات والحالات",
+    q: "القانون المستخدم لطهي الطعام في قدر الضغط يناسب:",
+    options: ["قانون بويل", "قانون جاي لوساك", "قانون شارل", "قانون نيوتن"],
+    answer: 1,
+    exp: "قدر الضغط يربط بين الضغط ودرجة الحرارة عند ثبات الحجم (قانون جاي لوساك)."
+  },
+  {
+    stage: "المرحلة 4: المركبات والحسابات",
+    q: "توصل المركبات الأيونية التيار الكهربائي عندما تكون في صورة:",
+    options: ["صلبة أو مصهورة", "مصهورة أو محلول", "سائلة أو صلبة", "صلبة أو محلول"],
+    answer: 1,
+    exp: "تكون الأيونات حرة الحركة في الحالة المصهورة أو المحلول المائي، فتستطيع توصيل التيار."
+  },
+  {
+    stage: "المرحلة 4: المركبات والحسابات",
+    q: "القوى الضعيفة بين الجزيئات غير القطبية هي:",
+    options: ["قوى ثنائية القطب", "قوى التشتت", "قوى التفكك", "الرابطة الهيدروجينية"],
+    answer: 1,
+    exp: "قوى التشتت (لندن) هي قوى التجاذب الضعيفة بين الجزيئات غير القطبية."
+  },
+  {
+    stage: "المرحلة 4: المركبات والحسابات",
+    q: "الضغط الكلي لخليط غازات ضغوطها الجزئية: 5.00 و 4.56 و 1.20 و 3.02 kPa يساوي:",
+    options: ["12.50 kPa", "13.78 kPa", "14.20 kPa", "11.98 kPa"],
+    answer: 1,
+    exp: "حسب قانون دالتون للضغوط الجزئية: 5.00 + 4.56 + 1.20 + 3.02 = 13.78 kPa."
+  }
 ];
-const LET=['أ','ب','ج','د'];
-const ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
 
-/* ===== الحالة ===== */
-const $=id=>document.getElementById(id);
-const st={mode:null,parts:[],nid:1,cur:null,tgt:null,qi:0,reveal:false,ch:{},first:{},res:false};
-const FULL=DURATION*1000;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
-const mmss=ms=>{const s=Math.ceil(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let current = 0;
+let score = 0;
+let hearts = 3;
+let answered = false;
 
-/* ===== الافتتاحية والنظام ===== */
-$('teacher').textContent='أ / '+TEACHER_NAME;
-$('b-start').onclick=()=>show('s-mode');
-$('b-mode-back').onclick=()=>show('s-splash');
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
-  const m=b.dataset.mode;
-  if(m==='skip'){st.mode='skip';st.parts=[];beginContest();return}
-  if(st.mode!==m){st.mode=m;st.parts=m==='teams'?[{id:st.nid++,name:'',members:[]}]:[]}
-  if(m==='teams'){renderTeams();$('msg-t').textContent='';show('s-teams')}else{renderSolos();$('msg-s').textContent='';show('s-solo')}
-});
-
-/* ===== المجموعات ===== */
-function renderTeams(focus){
-  $('gcards').innerHTML=st.parts.map(g=>`<div class="gcard" data-g="${g.id}">
-    <div class="gh"><input type="text" class="gname" data-gn="${g.id}" value="${esc(g.name)}" placeholder="اسم المجموعة" aria-label="اسم المجموعة"><button class="btn danger" data-delg="${g.id}">حذف</button></div></div>`).join('');
-  if(focus){const el=document.querySelector(`[data-mn="${focus}"]`)||document.querySelector(`[data-gn="${focus}"]`);if(el)el.focus()}
-}
-$('gcards').addEventListener('input',e=>{
-  const t=e.target;t.classList.remove('err');
-  if(t.dataset.gn){st.parts.find(g=>g.id==t.dataset.gn).name=t.value}
-});
-$('gcards').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.delg){st.parts=st.parts.filter(g=>g.id!=b.dataset.delg);renderTeams()}
-});
-$('b-addg').onclick=()=>{const g={id:st.nid++,name:'',members:[]};st.parts.push(g);renderTeams(String(g.id));$('msg-t').textContent=''};
-$('b-t-back').onclick=()=>show('s-mode');
-$('b-t-go').onclick=()=>{
-  if(!st.parts.length){$('msg-t').textContent='أضيفي مجموعة واحدة على الأقل';return}
-  let bad=false;st.parts.forEach(g=>{g.name=g.name.trim();if(!g.name){bad=true;const el=document.querySelector(`[data-gn="${g.id}"]`);if(el)el.classList.add('err')}});
-  if(bad){$('msg-t').textContent='اكتبي اسمًا لكل مجموعة';return}
-  beginContest();
-};
-
-/* ===== النظام الفردي ===== */
-const parseNames=t=>t.split(/[\n\r،,؛;]+/).map(x=>x.replace(/^[\s\d\.\-\)\(•*]+/,'').trim()).filter(Boolean);
-function renderSolos(focus){
-  $('solos').innerHTML=st.parts.map(p=>`<div class="mrow" data-p="${p.id}"><input type="text" data-sn="${p.id}" value="${esc(p.name)}" aria-label="اسم الطالبة"><button class="xbtn" data-dels="${p.id}" aria-label="حذف">×</button></div>`).join('')||'<div class="count">لم تتم إضافة أسماء بعد</div>';
-  $('solo-count').textContent=st.parts.length?`(${st.parts.length})`:'';
-}
-const addSolo=list=>{list.forEach(n=>st.parts.push({id:st.nid++,name:n,members:[]}));renderSolos();$('msg-s').textContent=''};
-$('solos').addEventListener('input',e=>{const t=e.target;if(t.dataset.sn){t.classList.remove('err');st.parts.find(p=>p.id==t.dataset.sn).name=t.value}});
-$('solos').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.dels){st.parts=st.parts.filter(p=>p.id!=b.dataset.dels);renderSolos()}});
-$('b-addlist').onclick=()=>{addSolo(parseNames($('paste').value));$('paste').value=''};
-$('b-s-back').onclick=()=>show('s-mode');
-$('b-s-go').onclick=()=>{
-  if(!st.parts.length){$('msg-s').textContent='أضيفي اسمًا واحدًا على الأقل';return}
-  let bad=false;st.parts.forEach(p=>{p.name=p.name.trim();if(!p.name){bad=true;const el=document.querySelector(`[data-sn="${p.id}"]`);if(el)el.classList.add('err')}});
-  if(bad){$('msg-s').textContent='يوجد اسم فارغ، اكتبيه أو احذفيه';return}
-  beginContest();
-};
-
-/* ===== بدء المسابقة ===== */
-function beginContest(){
-  st.parts.forEach(p=>p.score=0);
-  st.cur=null;st.tgt=null;st.qi=0;st.ch={};st.first={};st.res=false;
-  const skip=st.mode==='skip';
-  ['plist-wrap','pts-wrap','now','b-res'].forEach(id=>$(id).hidden=skip);
-  $('lab').classList.remove('showres');
-  show('s-lab');loadQ(0);
+function startGame() {
+  current = 0;
+  score = 0;
+  hearts = 3;
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('endScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('statusBar').style.display = 'flex';
+  updateStatus();
+  showQuestion();
 }
 
-/* ===== المؤقت: فرصة مستقلة لكل مشاركة في كل سؤال ===== */
-const keyOf=(qi,pid)=>qi+':'+pid;
-const curKey=()=>st.mode==='skip'?keyOf(st.qi,'x'):(st.cur===null?null:keyOf(st.qi,st.cur));
-function getCh(k){return st.ch[k]||(st.ch[k]={ms:FULL,run:false,end:0})}
-function remain(c){return c.run?Math.max(0,c.end-Date.now()):c.ms}
-function pauseAll(){Object.values(st.ch).forEach(c=>{if(c.run){c.ms=remain(c);c.run=false}})}
-function startCh(c){if(c.ms<=0)return;pauseAll();c.run=true;c.end=Date.now()+c.ms}
-function autoStartFirst(){const k=curKey();if(!k||st.first[st.qi])return;st.first[st.qi]=true;startCh(getCh(k))}
-function renderTimer(){
-  const k=curKey(),c=k?getCh(k):null,t=$('timer');
-  if(!c){$('tdig').textContent=mmss(FULL);$('tst').textContent='اختاري المشاركة';t.className='timer idle';$('tbar').style.transform='scaleX(1)';$('b-pause').textContent='ابدأ';$('b-pause').disabled=true;$('b-redo').disabled=true;$('timeup').hidden=true;return}
-  const ms=remain(c);
-  if(c.run&&ms<=0){c.ms=0;c.run=false}
-  const left=c.run?ms:c.ms;
-  $('tdig').textContent=mmss(left);
-  $('tbar').style.transform=`scaleX(${left/FULL})`;
-  let cls='idle',tx='لم يبدأ';
-  if(c.run){cls=left<=30000?'end':left<=60000?'warn':'';tx=''}
-  else if(left<=0){cls='end';tx='انتهى الوقت'}
-  else if(left<FULL){cls='pause';tx='متوقف'}
-  t.className='timer '+cls;$('tst').textContent=tx;
-  $('timeup').hidden=left>0;
-  $('b-pause').textContent=c.run?'إيقاف مؤقت':(left<FULL&&left>0?'استئناف':'ابدأ');
-  $('b-pause').disabled=left<=0;$('b-redo').disabled=false;
+function updateStatus() {
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('heartsVal').textContent = '❤️'.repeat(hearts) + '🤍'.repeat(3 - hearts);
+  document.getElementById('progressText').textContent = `${current + 1} / ${questions.length}`;
+  document.getElementById('progressBar').style.width = `${((current) / questions.length) * 100}%`;
 }
-function updateTimes(){
-  st.parts.forEach(p=>{const el=document.querySelector(`.prow[data-id="${p.id}"] .tm`);if(!el)return;const c=st.ch[keyOf(st.qi,p.id)];
-    if(!c){el.textContent='';el.classList.remove('done');return}
-    const l=remain(c);el.textContent=l<=0?'انتهى':mmss(l);el.classList.toggle('done',l<=0)});
-}
-setInterval(()=>{if($('s-lab').classList.contains('on')){renderTimer();updateTimes()}},250);
-$('b-pause').onclick=()=>{const k=curKey();if(!k)return;const c=getCh(k);if(c.run){c.ms=remain(c);c.run=false}else startCh(c);st.first[st.qi]=true;renderTimer();updateTimes()};
-$('b-redo').onclick=()=>{const k=curKey();if(!k)return;const c=getCh(k);c.ms=FULL;c.run=false;startCh(c);st.first[st.qi]=true;setHelp('giv',false);setHelp('law',false);setReveal(false);renderTimer();updateTimes()};
 
-/* ===== المشاركة الحالية ===== */
-function selectPart(id){
-  if(st.mode==='skip')return;
-  pauseAll();st.cur=id;st.tgt=id;
-  getCh(curKey());autoStartFirst();
-  renderNow();renderPlist();renderTarget();renderTimer();updateTimes();
+function showQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('stageLabel').textContent = q.stage;
+  document.getElementById('questionText').textContent = q.q;
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(idx, btn);
+    box.appendChild(btn);
+  });
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback';
+  fb.textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  updateStatus();
 }
-function rankOf(p){return 1+st.parts.filter(x=>x.score>p.score).length}
-function renderNow(){
-  const p=st.parts.find(x=>x.id===st.cur);
-  $('now-name').textContent=p?p.name:'لم تُحدد بعد';
-  $('now-mem').textContent=p&&p.members.length?p.members.join('، '):'';
-}
-function renderPlist(){
-  $('plist').innerHTML=st.parts.map(p=>`<button class="prow${p.id===st.cur?' cur':''}" data-id="${p.id}"><span class="rk">${rankOf(p)}</span><span class="nm">${esc(p.name)}</span><span class="tm"></span><span class="sc">${p.score}</span></button>`).join('');
-  $('plist').querySelectorAll('.prow').forEach(b=>b.onclick=()=>selectPart(+b.dataset.id));
-}
-function renderTarget(){
-  $('tgt').innerHTML=(st.tgt===null?'<option value="" selected disabled>اختاري</option>':'')+st.parts.map(p=>`<option value="${p.id}"${p.id===st.tgt?' selected':''}>${esc(p.name)}</option>`).join('');
-}
-$('tgt').onchange=()=>{st.tgt=+$('tgt').value};
 
-/* ===== النقاط: يدوية بالكامل ===== */
-function apply(d,btn){
-  if(st.tgt===null){$('tgt').classList.add('err');setTimeout(()=>$('tgt').classList.remove('err'),900);return false}
-  const p=st.parts.find(x=>x.id===st.tgt);if(!p)return false;
-  p.score+=d;renderPlist();updateTimes();
-  const sc=document.querySelector(`.prow[data-id="${p.id}"] .sc`);if(sc){sc.classList.add('flash')}
-  if(btn){const r=btn.getBoundingClientRect(),b=document.createElement('span');b.className='delta '+(d>0?'p':'m');b.textContent=(d>0?'+':'−')+Math.abs(d);b.style.left=(r.left+r.width/2-16)+'px';b.style.top=(r.top-8)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1100)}
-  if(st.res)renderRes();
-  return true;
-}
-document.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>apply(+b.dataset.d,b));
-$('b-cust').onclick=()=>{const o=$('cust').hidden;$('cust').hidden=!o;$('b-cust').setAttribute('aria-expanded',o);if(o)$('cv').focus()};
-function custom(sign,btn){const v=parseInt($('cv').value,10);if(!(v>0)){$('cv').classList.add('err');setTimeout(()=>$('cv').classList.remove('err'),900);return}if(apply(sign*v,btn))$('cv').value=''}
-$('c-add').onclick=e=>custom(1,e.currentTarget);$('c-sub').onclick=e=>custom(-1,e.currentTarget);
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.opt-btn');
+  buttons.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedbackBox');
 
-/* ===== عرض السؤال ===== */
-function setHelp(k,on){$('b-'+k).hidden=!on;$('h-'+k).setAttribute('aria-expanded',on)}
-$('h-giv').onclick=()=>setHelp('giv',$('b-giv').hidden);
-$('h-law').onclick=()=>setHelp('law',$('b-law').hidden);
-function setReveal(on){
-  st.reveal=on;
-  $('opts').querySelectorAll('.opt').forEach((b,i)=>{b.classList.toggle('right',on&&i===Q[st.qi].c);b.classList.toggle('dim',on&&i!==Q[st.qi].c)});
-  $('b-reveal').textContent=on?'إخفاء الإجابة':'إظهار الإجابة';
+  if (idx === q.answer) {
+    score += 10;
+    btn.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `<strong>إجابة صحيحة! (+10 نقاط)</strong><br>${q.exp}`;
+  } else {
+    hearts = Math.max(0, hearts - 1);
+    btn.classList.add('wrong');
+    buttons[q.answer].classList.add('correct');
+    fb.className = 'feedback show bad';
+    fb.innerHTML = `<strong>إجابة غير صحيحة!</strong><br>${q.exp}`;
+  }
+  updateStatus();
+  const nextBtn = document.getElementById('nextBtn');
+  if (hearts === 0 || current === questions.length - 1) {
+    nextBtn.textContent = 'عرض النتيجة النهائية 🏆';
+  } else {
+    nextBtn.textContent = 'السؤال التالي ⬅';
+  }
+  nextBtn.style.display = 'inline-block';
 }
-$('b-reveal').onclick=()=>setReveal(!st.reveal);
-function setScene(i){
-  const box=$('scene');box.innerHTML=SC[i]();
-  const svg=box.firstElementChild;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();
-}
-function loadQ(i){
-  pauseAll();st.qi=i;const q=Q[i];
-  $('qnum').textContent=`السؤال ${i+1} من ${Q.length}`;
-  $('qno').textContent=i+1;$('qtitle').textContent=q.t;
-  {const pp=q.q.split('||');$('qtext').innerHTML=fmt(pp[0])+(pp[1]?'<span class="ask"><b>المطلوب:</b> '+fmt(pp[1])+'</span>':'');}
-  $('opts').innerHTML=q.o.map((o,k)=>`<div class="opt"><span class="lt">${LET[k]}</span><span>${fmt(o)}</span></div>`).join('');
-  $('b-giv').innerHTML=q.g.map(r=>`<div class="gv"><span class="ex">${r[0]}</span>${r[1]?`<span class="nt">${r[1]}</span>`:''}</div>`).join('');
-  $('b-law').innerHTML=`<div class="formula">${q.f}</div>`;
-  setHelp('giv',false);setHelp('law',false);setReveal(false);setScene(i);
-  $('b-next').textContent=i===Q.length-1?'إنهاء المسابقة':'السؤال التالي';
-  $('progbar').style.width=((i+1)/Q.length*100)+'%';
-  if(st.mode==='skip')getCh(curKey());
-  autoStartFirst();
-  renderNow();renderPlist();renderTarget();renderTimer();updateTimes();
-}
-$('b-next').onclick=()=>{if(st.qi<Q.length-1){closeRes();loadQ(st.qi+1)}else finish()};
 
-/* ===== النتائج ===== */
-const sorted=()=>st.parts.slice().sort((a,b)=>b.score-a.score);
-const rankTxt=p=>{const r=rankOf(p);return `المركز ${ORD[r]||r} من أصل ${st.parts.length}`};
-function podiumHtml(list,anim){
-  const top=list.slice(0,3);if(!top.length)return '';
-  const order=[1,0,2].filter(i=>top[i]);
-  return `<div class="podium${anim?' anim':''}">${order.map(i=>`<div class="pod p${i+1}"><i>${i+1}</i><b>${esc(top[i].name)}</b><span>${top[i].score}</span></div>`).join('')}</div>`;
+function nextQuestion() {
+  if (hearts === 0 || current >= questions.length - 1) {
+    endGame();
+  } else {
+    current++;
+    showQuestion();
+  }
 }
-function listHtml(list){return `<div class="rlist">${list.map((p,i)=>`<div class="res${rankOf(p)===1?' t1':''}"><span>${esc(p.name)}</span><span class="rk">${rankTxt(p)}</span><span class="pt">${p.score}</span></div>`).join('')}</div>`}
-function renderRes(anim){
-  const l=sorted();
-  $('rpane').innerHTML=`<div class="rtop"><h3 style="font-size:28px;color:var(--violet-d)">لوحة النتائج</h3><button class="btn sm" id="b-end">إنهاء المسابقة</button></div>${podiumHtml(l,anim)}${listHtml(l)}`;
-  $('b-end').onclick=finish;
-}
-function openRes(){st.res=true;renderRes(true);$('lab').classList.add('showres');$('b-res').textContent='العودة إلى السؤال'}
-function closeRes(){st.res=false;$('lab').classList.remove('showres');$('b-res').textContent='لوحة النتائج'}
-$('b-res').onclick=()=>st.res?closeRes():openRes();
 
-/* ===== الشاشة الختامية ===== */
-function finish(){
-  pauseAll();closeRes();
-  const l=sorted();
-  $('final').innerHTML=st.mode==='skip'||!l.length?'<div class="center" style="font-family:var(--f-h);font-size:32px;font-weight:800;color:var(--violet-d)">انتهت المسابقة</div>':podiumHtml(l,true)+listHtml(l);
-  show('s-final');
-  if(l.length)confetti();
-}
-$('b-f-back').onclick=()=>{show('s-lab');loadQ(st.qi)};
-$('b-new').onclick=()=>{st.mode=null;st.parts=[];show('s-splash')};
-function confetti(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const cv=$('confetti'),cx=cv.getContext('2d');cv.hidden=false;
-  const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=['#5B45B0','#13808A','#C8962B','#C2467F','#2F82D6'];
-  const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,w:6+Math.random()*6,h:10+Math.random()*8,v:2+Math.random()*3,r:Math.random()*6,s:(Math.random()-.5)*.2,c:cols[Math.random()*5|0],d:(Math.random()-.5)*1.2}));
-  const t0=performance.now();
-  (function f(t){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.x+=p.d;p.r+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-(t-t0)/5000);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
-    if(t-t0<5000)requestAnimationFrame(f);else{cx.clearRect(0,0,W,H);cv.hidden=true}})(t0);
+function endGame() {
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('endScreen').style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('finalScore').textContent = `${score} / ${questions.length * 10}`;
+  const endTitle = document.getElementById('endTitle');
+  const badge = document.getElementById('badgeTitle');
+  if (hearts === 0) {
+    endTitle.textContent = 'انتهت الأرواح! حاولي مرة أخرى 💪';
+    badge.textContent = 'الشارة: متعلمة مثابرة 📘';
+  } else if (score === questions.length * 10) {
+    endTitle.textContent = 'مبارك لكِ! أداء استثنائي 🎉';
+    badge.textContent = 'الشارة: نخبة التحصيلي 🏆✨';
+  } else {
+    endTitle.textContent = 'أحسنتِ! نتيجة رائعة 👏';
+    badge.textContent = 'الشارة: كيميائية متميزة 🧪';
+  }
 }
 </script>
-</body></html>
+</body>
+</html>
