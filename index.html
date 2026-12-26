@@ -1,417 +1,161 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تحدّي المختبر التحصيلي - كيمياء</title>
-<style>
-  :root {
-    --primary: #1b4965;
-    --secondary: #2a9d8f;
-    --accent: #e9c46a;
-    --danger: #e76f51;
-    --bg: #f4f7f9;
-    --card: #ffffff;
-    --text: #1d3557;
-    --muted: #5c6f7e;
-  }
-  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-  body {
-    margin: 0;
-    padding: 20px;
-    background: linear-gradient(135deg, #eef4f8 0%, #dbe7f0 100%);
-    color: var(--text);
-    min-height: 100vh;
-  }
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    background: var(--card);
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(27, 73, 101, 0.12);
-    overflow: hidden;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary), #23648a);
-    color: #fff;
-    padding: 22px 26px;
-    text-align: center;
-  }
-  header h1 { margin: 0 0 6px; font-size: 1.7rem; }
-  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-  .status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #edf3f7;
-    padding: 12px 24px;
-    font-weight: bold;
-    border-bottom: 1px solid #d5e1e8;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .badge {
-    background: var(--primary);
-    color: #fff;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-  }
-  .progress-wrap {
-    width: 100%;
-    height: 8px;
-    background: #d5e1e8;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--secondary);
-    transition: width 0.35s ease;
-  }
-  main { padding: 26px; }
-  .question-card {
-    background: #f9fbfd;
-    border: 1px solid #e1ebf0;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 18px;
-  }
-  .stage-label {
-    display: inline-block;
-    background: #e6f4f1;
-    color: var(--secondary);
-    font-weight: bold;
-    font-size: 0.85rem;
-    padding: 4px 10px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-  }
-  .question-text {
-    font-size: 1.15rem;
-    font-weight: bold;
-    margin: 6px 0 18px;
-    line-height: 1.6;
-  }
-  .options {
-    display: grid;
-    gap: 10px;
-  }
-  .opt-btn {
-    width: 100%;
-    text-align: right;
-    background: #fff;
-    border: 2px solid #d3e0e8;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 1rem;
-    cursor: pointer;
-    color: var(--text);
-    transition: all 0.2s ease;
-  }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--secondary);
-    background: #f0faf8;
-  }
-  .opt-btn.correct {
-    background: #e6f7ef;
-    border-color: var(--secondary);
-    color: #145a46;
-    font-weight: bold;
-  }
-  .opt-btn.wrong {
-    background: #fdeceb;
-    border-color: var(--danger);
-    color: #9e2a1c;
-  }
-  .feedback {
-    margin-top: 14px;
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-size: 0.96rem;
-    line-height: 1.5;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: #e6f7ef; border-right: 4px solid var(--secondary); }
-  .feedback.bad { background: #fdeceb; border-right: 4px solid var(--danger); }
-  .actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 18px;
-  }
-  .btn {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 11px 24px;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn:hover { background: #14364a; }
-  .btn.secondary { background: var(--secondary); }
-  .btn.secondary:hover { background: #218377; }
-  .start-screen, .end-screen { text-align: center; padding: 20px 10px; }
-  .start-screen h2, .end-screen h2 { color: var(--primary); margin-bottom: 12px; }
-  .score-box {
-    background: #f0f6fa;
-    border: 2px solid var(--secondary);
-    border-radius: 14px;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 360px;
-  }
-  .score-big { font-size: 2.5rem; font-weight: bold; color: var(--secondary); }
-  footer {
-    text-align: center;
-    padding: 14px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    background: #f4f7f9;
-    border-top: 1px solid #e1ebf0;
-  }
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جزر الكيمياء</title>
+<meta name="claude:search" content="لعبة تحدي كيمياء تحصيلي لطالبات الثانوية. خمس جزر من الأسئلة بدون وقت وفي النهاية شهادة تميز.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=El+Messiri:wght@500;700&family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--sea:#bdeef2;--sea2:#e6fbf7;--ink:#123a5a;--card:#fff;--teal:#0e8f94;--coral:#ff7a6b;--sun:#ffc94d;--leaf:#3fae6b;--grape:#8b6fd6}
+body{margin:0;min-height:100%;background:linear-gradient(var(--sea),var(--sea2) 70%,#fff3d6);color:var(--ink);font:400 17px/1.7 Tajawal,Tahoma,sans-serif;direction:rtl}
+*{box-sizing:border-box}main{max-width:520px;margin:auto;padding-block:16px;padding-left:16px;padding-right:16px;text-align:center}
+h1,h2{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;margin:6px 0;line-height:1.4}h1{font-size:2.1rem}
+button,input{font:800 1.05rem Tajawal,Tahoma,sans-serif;color:var(--ink);border-radius:18px;border:0;padding:12px 18px;background:var(--card)}
+button{cursor:pointer;box-shadow:0 5px 0 #0e8f9455}button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #0e8f9455}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.go{background:var(--sun);box-shadow:0 5px 0 #d99a1b;margin:8px 4px;min-width:170px}.ghost{background:transparent;box-shadow:none;text-decoration:underline;font-size:.95rem}
+input{display:block;width:100%;text-align:center;border:3px solid var(--teal);margin:10px 0}
+.card{background:var(--card);border-radius:24px;padding:16px;margin:12px 0;box-shadow:0 6px 18px #0e5a6a1f}
+.say{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0}.say p{background:var(--card);border-radius:18px;padding:6px 14px;margin:0;font-weight:800}
+.flask{width:74px;flex:none;animation:bob 2.4s ease-in-out infinite}.big .flask{width:130px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.map{display:flex;flex-direction:column;gap:2px}.isle{width:64%;background:none;box-shadow:none;padding:0;align-self:flex-start}.isle:nth-child(even){align-self:flex-end}
+.isle svg{width:100%;display:block}.isle b{display:block}.isle span{display:block;color:#a96c00;min-height:1.6em}.isle:disabled{filter:grayscale(.9);opacity:.6}.isle.now svg{animation:bob 2s ease-in-out infinite}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:8px}.hud button{padding:6px 14px}
+.track{height:12px;background:#fff;border-radius:12px;margin-top:8px;overflow:hidden}.bar{height:100%;background:var(--leaf)}
+.q{font-weight:800;font-size:1.15rem;border-top:8px solid var(--c)}
+.o{display:block;width:100%;margin:11px 0;border:2px solid var(--c)}.ok{background:#d6f5e1;border-color:var(--leaf)}.no{background:#ffe0dc;border-color:var(--coral)}
+.h{background:var(--grape);color:#fff;box-shadow:0 5px 0 #5f47a8}.h:disabled{opacity:.45}
+li{text-align:right;margin-bottom:10px}bdi{unicode-bidi:isolate}
+#cert{display:block;width:100%;border-radius:12px;box-shadow:0 10px 30px #0004;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6)}}
+.bit{position:fixed;top:-14px;width:9px;height:14px;pointer-events:none;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bit{display:none}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1.15;margin:0 1px}.fr span:first-child{border-bottom:2px solid}
+.names{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-weight:800;white-space:nowrap}
+svg.ic,.isle svg.ic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}.isle.now svg.ic{animation:none}
 </style>
-</head>
-<body>
-<div class="container">
-  <header>
-    <h1>🧪 تحدّي المختبر التحصيلي</h1>
-    <p>لعبة تفاعلية مبنية على ملزمة «رحلة التميز والاستعداد في الكيمياء»</p>
-  </header>
-
-  <div class="status-bar" id="statusBar" style="display:none;">
-    <div>النقاط: <span class="badge" id="scoreVal">0</span></div>
-    <div>الأرواح: <span id="heartsVal">❤️❤️❤️</span></div>
-    <div>السؤال: <span id="progressText">1 / 12</span></div>
-  </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-
-  <main>
-    <div id="startScreen" class="start-screen">
-      <h2>أهلاً بكِ في التحدّي!</h2>
-      <p>أجيبي عن أسئلة الكيمياء التحصيلية، اجمعي أكبر عدد من النقاط، واحصلي على شارة <strong>«نخبة التحصيلي»</strong>.</p>
-      <p style="color:#5c6f7e;">كل إجابة صحيحة = <strong>+10 نقاط</strong> | لديكِ <strong>3 أرواح</strong> (تُفقد روح عند الخطأ).</p>
-      <button class="btn secondary" onclick="startGame()">ابدئي اللعب 🚀</button>
-    </div>
-
-    <div id="quizScreen" style="display:none;">
-      <div class="question-card">
-        <div class="stage-label" id="stageLabel"></div>
-        <div class="question-text" id="questionText"></div>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackBox"></div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">السؤال التالي ⬅</button>
-      </div>
-    </div>
-
-    <div id="endScreen" class="end-screen" style="display:none;">
-      <h2 id="endTitle">انتهت اللعبة!</h2>
-      <div class="score-box">
-        <div>مجموع نقاطك النهائي</div>
-        <div class="score-big" id="finalScore">0</div>
-        <div id="badgeTitle" style="font-weight:bold; margin-top:8px;"></div>
-      </div>
-      <button class="btn secondary" onclick="startGame()">إعادة اللعب 🔄</button>
-    </div>
-  </main>
-
-  <footer>مبنية على محتوى: رحلة التميز والاستعداد في الكيمياء – الصف الثاني الثانوي</footer>
-</div>
-
-<script>
-const questions = [
-  {
-    stage: "المرحلة 1: صح أم خطأ",
-    q: "يتكون طيف الانبعاث الذري للعنصر من مدى متصل من الألوان.",
-    options: ["صح", "خطأ"],
-    answer: 1,
-    exp: "خطأ؛ يتكون طيف الانبعاث الذري للعنصر من خطوط منفصلة مميزة لكل عنصر."
-  },
-  {
-    stage: "المرحلة 1: صح أم خطأ",
-    q: "تتكون الغازات من جسيمات صغيرة جدًا مقارنة بحجم الفراغات التي تفصل بينها.",
-    options: ["صح", "خطأ"],
-    answer: 0,
-    exp: "صح؛ هذا أحد فروض نظرية الحركة الجزيئية للغازات."
-  },
-  {
-    stage: "المرحلة 2: الروابط والذرة",
-    q: "ما عدد روابط سيجما (σ) وروابط باي (π) في جزيء الأسيتيلين H-C≡C-H؟",
-    options: ["ثلاث روابط سيجما ورابطتا باي", "رابطة سيجما وثلاث روابط باي", "رابطتان سيجما ورابطة باي", "رابطة سيجما وأربع روابط باي"],
-    answer: 0,
-    exp: "الرابطتان C-H تعطيان 2 سيجما، والرابطة الثلاثية C≡C تعطي 1 سيجما + 2 باي، المجموع: 3 سيجما و2 باي."
-  },
-  {
-    stage: "المرحلة 2: الروابط والذرة",
-    q: "الطاقة اللازمة لانتزاع إلكترون من ذرة العنصر في الحالة الغازية تسمى:",
-    options: ["طاقة الرابطة", "طاقة الشبكة البلورية", "طاقة الألفة الإلكترونية", "طاقة التأين"],
-    answer: 3,
-    exp: "هذا هو التعريف الدقيق لطاقة التأين."
-  },
-  {
-    stage: "المرحلة 2: الروابط والذرة",
-    q: "ما نوع التهجين ومقدار الزاوية وشكل الجزيء للماء (H₂O)؟",
-    options: ["sp³، 104.5°، منحني", "sp²، 120°، خطي", "sp³، 109.5°، رباعي الأوجه", "sp، 180°، خطي"],
-    answer: 0,
-    exp: "لوجود زوجين من الإلكترونات غير المرتبطة على الأكسجين، ينحني الجزيء وتصبح الزاوية 104.5° بتهجين sp³."
-  },
-  {
-    stage: "المرحلة 2: الروابط والذرة",
-    q: "طاقة تأين عناصر المجموعة الأولى (الفلزات القلوية):",
-    options: ["منخفضة", "متوسطة", "عالية", "عالية جدًا"],
-    answer: 0,
-    exp: "تفقد عناصر المجموعة الأولى إلكترون التكافؤ بسهولة، لذلك طاقة تأينها منخفضة."
-  },
-  {
-    stage: "المرحلة 3: الغازات والحالات",
-    q: "النموذج الذي يصف سلوك الغازات بالاعتماد على حركة جسيماتها يدعى:",
-    options: ["نظرية الحركة الجزيئية", "نظرية جراهام", "نظرية دالتون الذرية", "نظرية رابطة التكافؤ"],
-    answer: 0,
-    exp: "نظرية الحركة الجزيئية تصف سلوك المادة بالاعتماد على حركة جسيماتها."
-  },
-  {
-    stage: "المرحلة 3: الغازات والحالات",
-    q: "القوة الواقعة على وحدة المساحة تسمى:",
-    options: ["الكثافة", "الحجم", "الضغط", "السعة"],
-    answer: 2,
-    exp: "الضغط يساوي القوة مقسومة على المساحة (P = F/A) ويقاس بوحدة الباسكال (Pa)."
-  },
-  {
-    stage: "المرحلة 3: الغازات والحالات",
-    q: "القانون المستخدم لطهي الطعام في قدر الضغط يناسب:",
-    options: ["قانون بويل", "قانون جاي لوساك", "قانون شارل", "قانون نيوتن"],
-    answer: 1,
-    exp: "قدر الضغط يربط بين الضغط ودرجة الحرارة عند ثبات الحجم (قانون جاي لوساك)."
-  },
-  {
-    stage: "المرحلة 4: المركبات والحسابات",
-    q: "توصل المركبات الأيونية التيار الكهربائي عندما تكون في صورة:",
-    options: ["صلبة أو مصهورة", "مصهورة أو محلول", "سائلة أو صلبة", "صلبة أو محلول"],
-    answer: 1,
-    exp: "تكون الأيونات حرة الحركة في الحالة المصهورة أو المحلول المائي، فتستطيع توصيل التيار."
-  },
-  {
-    stage: "المرحلة 4: المركبات والحسابات",
-    q: "القوى الضعيفة بين الجزيئات غير القطبية هي:",
-    options: ["قوى ثنائية القطب", "قوى التشتت", "قوى التفكك", "الرابطة الهيدروجينية"],
-    answer: 1,
-    exp: "قوى التشتت (لندن) هي قوى التجاذب الضعيفة بين الجزيئات غير القطبية."
-  },
-  {
-    stage: "المرحلة 4: المركبات والحسابات",
-    q: "الضغط الكلي لخليط غازات ضغوطها الجزئية: 5.00 و 4.56 و 1.20 و 3.02 kPa يساوي:",
-    options: ["12.50 kPa", "13.78 kPa", "14.20 kPa", "11.98 kPa"],
-    answer: 1,
-    exp: "حسب قانون دالتون للضغوط الجزئية: 5.00 + 4.56 + 1.20 + 3.02 = 13.78 kPa."
-  }
-];
-
-let current = 0;
-let score = 0;
-let hearts = 3;
-let answered = false;
-
-function startGame() {
-  current = 0;
-  score = 0;
-  hearts = 3;
-  document.getElementById('startScreen').style.display = 'none';
-  document.getElementById('endScreen').style.display = 'none';
-  document.getElementById('quizScreen').style.display = 'block';
-  document.getElementById('statusBar').style.display = 'flex';
-  updateStatus();
-  showQuestion();
-}
-
-function updateStatus() {
-  document.getElementById('scoreVal').textContent = score;
-  document.getElementById('heartsVal').textContent = '❤️'.repeat(hearts) + '🤍'.repeat(3 - hearts);
-  document.getElementById('progressText').textContent = `${current + 1} / ${questions.length}`;
-  document.getElementById('progressBar').style.width = `${((current) / questions.length) * 100}%`;
-}
-
-function showQuestion() {
-  answered = false;
-  const q = questions[current];
-  document.getElementById('stageLabel').textContent = q.stage;
-  document.getElementById('questionText').textContent = q.q;
-  const box = document.getElementById('optionsBox');
-  box.innerHTML = '';
-  q.options.forEach((opt, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'opt-btn';
-    btn.textContent = opt;
-    btn.onclick = () => selectAnswer(idx, btn);
-    box.appendChild(btn);
-  });
-  const fb = document.getElementById('feedbackBox');
-  fb.className = 'feedback';
-  fb.textContent = '';
-  document.getElementById('nextBtn').style.display = 'none';
-  updateStatus();
-}
-
-function selectAnswer(idx, btn) {
-  if (answered) return;
-  answered = true;
-  const q = questions[current];
-  const buttons = document.querySelectorAll('.opt-btn');
-  buttons.forEach(b => b.disabled = true);
-  const fb = document.getElementById('feedbackBox');
-
-  if (idx === q.answer) {
-    score += 10;
-    btn.classList.add('correct');
-    fb.className = 'feedback show ok';
-    fb.innerHTML = `<strong>إجابة صحيحة! (+10 نقاط)</strong><br>${q.exp}`;
-  } else {
-    hearts = Math.max(0, hearts - 1);
-    btn.classList.add('wrong');
-    buttons[q.answer].classList.add('correct');
-    fb.className = 'feedback show bad';
-    fb.innerHTML = `<strong>إجابة غير صحيحة!</strong><br>${q.exp}`;
-  }
-  updateStatus();
-  const nextBtn = document.getElementById('nextBtn');
-  if (hearts === 0 || current === questions.length - 1) {
-    nextBtn.textContent = 'عرض النتيجة النهائية 🏆';
-  } else {
-    nextBtn.textContent = 'السؤال التالي ⬅';
-  }
-  nextBtn.style.display = 'inline-block';
-}
-
-function nextQuestion() {
-  if (hearts === 0 || current >= questions.length - 1) {
-    endGame();
-  } else {
-    current++;
-    showQuestion();
-  }
-}
-
-function endGame() {
-  document.getElementById('quizScreen').style.display = 'none';
-  document.getElementById('endScreen').style.display = 'block';
-  document.getElementById('progressBar').style.width = '100%';
-  document.getElementById('finalScore').textContent = `${score} / ${questions.length * 10}`;
-  const endTitle = document.getElementById('endTitle');
-  const badge = document.getElementById('badgeTitle');
-  if (hearts === 0) {
-    endTitle.textContent = 'انتهت الأرواح! حاولي مرة أخرى 💪';
-    badge.textContent = 'الشارة: متعلمة مثابرة 📘';
-  } else if (score === questions.length * 10) {
-    endTitle.textContent = 'مبارك لكِ! أداء استثنائي 🎉';
-    badge.textContent = 'الشارة: نخبة التحصيلي 🏆✨';
-  } else {
-    endTitle.textContent = 'أحسنتِ! نتيجة رائعة 👏';
-    badge.textContent = 'الشارة: كيميائية متميزة 🧪';
-  }
-}
+<main id="m" dir="rtl"></main>
+<script>const ST=[["محطة الذرة",'<circle cx="32" cy="32" r="4"/><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(120 32 32)"/>'],
+["محطة الروابط",'<circle cx="32" cy="18" r="10"/><circle cx="13" cy="47" r="8"/><circle cx="51" cy="47" r="8"/><path d="M27 27 17 40M37 27l10 13"/>'],
+["محطة الغازات والسوائل",'<path d="M24 6h16M27 6v18L10 54q-2 5 4 5h36q6 0 4-5L37 24V6M18 42h28"/><circle cx="28" cy="50" r="3"/><circle cx="39" cy="47" r="2"/>'],
+["محطة الحسابات",'<path d="M32 8v48M18 56h28M10 16h44M10 16 3 34h14zM54 16l-7 18h14z"/>']];
+// station | question | correct | wrong...
+const D=`0|يتكون طيف الانبعاث الذري للعنصر من مدى متصل من الألوان.|خطأ|صواب
+0|عدد أنواع مستويات الطاقة الثانوية (s, p, d, f) يساوي:|4|3|5|6
+0|طول الموجة المنبعث من معدن ساخن يعتمد على:|درجة حرارته|حجمه|كثافته|لونه
+0|الطاقة اللازمة لانتزاع إلكترون من ذرة في الحالة الغازية هي طاقة:|التأين|الرابطة|الألفة الإلكترونية|الشبكة البلورية
+0|الطاقة اللازمة لانتزاع إلكترون ثانٍ من أيون أحادي موجب هي طاقة:|التأين الثانية|التأين الأولى|الرابطة|الشبكة البلورية
+0|طاقة تأين عناصر المجموعة الأولى:|منخفضة|متوسطة|عالية|عالية جدًا
+0|تميل الإلكترونات إلى التوزع بحيث تكون:|أكثر ثباتًا وأقل طاقة|بدون طاقة|أكثر ثباتًا وأعلى طاقة|متوسطة الطاقة
+0|عند تكوين الأيون يبقى عدد .... في النواة ثابتًا:|البروتونات|الإلكترونات|إلكترونات التكافؤ|الشحنات السالبة
+0|التوزيع [Ar] 4s² 3d¹⁰ 4p⁴ يدل على:|مجموعة 16، دورة 4، فئة p|مجموعة 14، دورة 4، فئة d|مجموعة 14، دورة 4، فئة p|مجموعة 16، دورة 3، فئة p
+0|من تنبأ بعناصر غير مكتشفة وحدد خواصها؟|مندليف|لوثر ماير|نيولاندز|لافوازييه
+0|تتميز معظم .... باللمعان وقابلية الطرق والسحب والتوصيل:|الفلزات|اللافلزات|أشباه الفلزات|الغازات النبيلة
+1|روابط سيجما وباي في الأسيتيلين H–C≡C–H:|3 سيجما و2 باي|1 سيجما و3 باي|2 سيجما و1 باي|1 سيجما و4 باي
+1|تهجين وزاوية وشكل الماء ثم الميثان:|ماء: sp³، 104.5°، منحني. ميثان: sp³، 109.5°، رباعي الأوجه|ماء: sp²، 120°، خطي. ميثان: sp³، 109.5°، رباعي الأوجه|ماء: sp³، 109.5°، رباعي الأوجه. ميثان: sp²، 120°، منحني|ماء: sp، 180°، خطي. ميثان: sp³، 104.5°، منحني
+1|توصل المركبات الأيونية التيار عندما تكون:|مصهورة أو محلولًا|صلبة أو مصهورة|صلبة فقط|صلبة أو محلولًا
+1|الصيغة الكيميائية لأكسيد الليثيوم:|Li₂O|LiO|LiO₂|2LiO
+1|نوع التهجين في جزيء AlCl₃:|sp²|sp³d|sp|sp³
+1|ما الذي يحدد قطبية الجزيء مع الكهروسالبية؟|شكله الهندسي|حرارته|حالته الفيزيائية|كتلته
+1|أيون الألومنيوم (Al = 13) هو:|Al³⁺|Al⁺|Al¹³⁺|Al²⁺
+1|القوى الضعيفة بين الجزيئات غير القطبية:|التشتت|ثنائية القطب|التفكك|الرابطة الهيدروجينية
+1|أي الجزيئات يكوّن رابطة هيدروجينية؟|HF|H₂|CH₄|Br₂
+2|تتكون الغازات من جسيمات صغيرة جدًا مقارنة بالفراغات بينها.|صواب|خطأ
+2|النموذج الذي يصف سلوك الغازات اعتمادًا على حركة جسيماتها:|نظرية الحركة الجزيئية|نظرية جراهام|نظرية دالتون|نظرية رابطة التكافؤ
+2|تشم رائحة الطعام في أرجاء المنزل لأن الغاز:|سريع الانتشار|عديم اللون|عديم الرائحة|قابل للانضغاط
+2|القوة الواقعة على وحدة المساحة:|الضغط|الكثافة|الكتلة|الحجم
+2|الباسكال Pa وحدة قياس:|الضغط|الحجم|السعة|المساحة
+2|القانون الذي يفسر الطهي في قدر الضغط:|جاي لوساك|بويل|شارل|نيوتن
+2|تقل لزوجة السائل عند:|ارتفاع الحرارة|انخفاض الحرارة|زيادة كتلته|زيادة التجاذب بين جزيئاته
+2|النقطة التي لا يكون الماء بعدها سائلًا:|الحرجة|الثلاثية|النهاية|التعادل
+2|متى لا يتبع الغاز الحقيقي قوانين الغاز المثالي؟|الضغط العالي|الحرارة العالية|STP|الضغط المنخفض
+2|التحول CO₂(s) → CO₂(g) يسمى:|التسامي|التبخر|الترسب|التكاثف
+2|يصنف الزجاج البركاني على أنه:|صلب غير متبلور|سائل|غاز|صلب بلوري
+2|الضغط الكلي لخليط غازات ضغوطها الجزئية: 5.00 و4.56 و1.20 و3.02 kPa يساوي:|13.78 kPa|12.58 kPa|10.76 kPa|8.78 kPa
+3|الصيغة الأولية لفوق أكسيد الهيدروجين H₂O₂:|HO|H₂O₂|H₂O|H½O½
+3|يتوقف التفاعل عندما تُستنفد أي من:|المواد المتفاعلة|المادة الفائضة|المواد الناتجة|العوامل المحفزة
+3|3H₂ + N₂ → 2NH₃ : مولات الأمونيا من 3 mol نيتروجين:|6 mol|2 mol|5 mol|3 mol
+3|المردود النظري 103.4 g والفعلي 97.5 g، نسبة المردود:|94.29%|100%|106.05%|49.29%
+3|ملح مائي فيه 1 mol كلوريد باريوم و2 mol ماء:|BaCl₂·2H₂O|BaCl₂·H₂O|BaCl·H₂O|BrCl·H₂O
+3|تعتمد الحسابات الكيميائية على قانون:|حفظ الكتلة|النسبة المتحركة|النسبة الثابتة|النسب المتضاعفة
+3|غاز حجمه 1 L عند 100 K، ما الحرارة ليصبح 0.5 L (بثبوت الضغط)؟|50 K|200 K|100 K|150 K
+3|حجم 28 g من N₂ عند STP (N = 14):|22.4 L|1 L|28 L|14 L
+3|المادة التي تحدد سير التفاعل وكمية الناتج:|المحددة|الناقصة|الفائضة|الناتجة`.split('\n').map(l=>l.split('|'));
+[["الرنين","إمكانية رسم أكثر من تركيب لويس"],["السبيكة","خليط عناصر ذو خواص فلزية"],["الكهروسالبية","قابلية الذرة لجذب إلكترونات الرابطة"],["الطول الموجي","أقصر مسافة بين قمتين متتاليتين"],["الحجم المولاري","حجم مول من الغاز في STP"],["الكاتيون","أيون موجب ينتج عن فقد إلكترونات"]].forEach((p,i,a)=>D.push(["4","المصطلح المناسب: "+p[1],p[0],a[(i+1)%6][0],a[(i+2)%6][0],a[(i+4)%6][0]]));
+ST.push(["محطة المزاوجة",ST[1][1]]);
+const m=document.getElementById('m'),$=id=>document.getElementById(id),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const f=x=>/[½¼¾]/.test(x)?`<bdi dir="ltr">${esc(x).replace(/½/g,frac(1,2)).replace(/¼/g,frac(1,4)).replace(/¾/g,frac(3,4))}</bdi>`:esc(x).replace(/\[?[A-Za-z0-9][A-Za-z0-9₀-₉⁰-⁹¹²³⁺⁻·½°%.()\[\]=+→≡– ]*[A-Za-z0-9₀-₉⁰-⁹¹²³⁺⁻°%)\]]/g,'<bdi dir="ltr">$&</bdi>');
+const COL=['#ff7a6b','#8b6fd6','#0e8f94','#f0a020','#3fae6b'],NM=['جزيرة الذرة','جزيرة الروابط','جزيرة الغازات','جزيرة الحسابات','جزيرة الكنز'];
+const flask=`<svg class="flask" viewBox="0 0 80 90" aria-hidden="true"><path d="M30 8h20v24l20 38q6 14-9 14H19q-15 0-9-14l20-38z" fill="#fff" stroke="#123a5a" stroke-width="3"/><path d="M20 52h40l10 18q6 14-9 14H19q-15 0-9-14z" fill="#5fd3c4" stroke="#123a5a" stroke-width="3"/><path d="M26 8h28" stroke="#123a5a" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="62" r="4" fill="#123a5a"/><circle cx="49" cy="62" r="4" fill="#123a5a"/><path d="M31 71q9 9 18 0" fill="none" stroke="#123a5a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="70" r="3.5" fill="#ff7a6b"/><circle cx="56" cy="70" r="3.5" fill="#ff7a6b"/><circle cx="62" cy="14" r="4" fill="#ffc94d"/><circle cx="68" cy="28" r="2.5" fill="#8b6fd6"/></svg>`;
+const IC={flower:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="6" r="4.5" fill="#ff7a6b"/><circle cx="18" cy="10.5" r="4.5" fill="#ff7a6b"/><circle cx="15.7" cy="17.5" r="4.5" fill="#ff7a6b"/><circle cx="8.3" cy="17.5" r="4.5" fill="#ff7a6b"/><circle cx="6" cy="10.5" r="4.5" fill="#ff7a6b"/><circle cx="12" cy="12.5" r="3.5" fill="#ffc94d"/></svg>',lock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 11V8a4.5 4.5 0 019 0v3" fill="none"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#ffc94d"/><path d="M12 14.5v3"/></svg>',star:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffc94d"/></svg>',empty:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#fff"/></svg>',cap:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 11v6q6 4 12 0v-6" fill="#8b6fd6"/><path d="M1.5 9L12 4l10.5 5L12 14z" fill="#0e8f94"/><path d="M20 10.5V17"/><circle cx="20" cy="18.5" r="1.8" fill="#ffc94d"/></svg>',yes:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#3fae6b"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="3"/></svg>',no:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#ff7a6b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="3"/></svg>',fire:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2q1 5 5 8t2 8q-2 4-7 4t-7-4q-2-5 2-9 0 3 2 4-1-6 3-11z" fill="#ff7a6b"/><path d="M12 12q5 5 2 8-2 1.5-4 0-2-3 2-8z" fill="#ffc94d"/></svg>',redo:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke="#123a5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M19 12a7 7 0 11-2.5-5.4" fill="none" stroke-width="3"/><path d="M19 2.5v6h-6z" fill="#123a5a"/></svg>'};
+let wrongN=0,rightN=0;
+const say=t=>`<div class="say">${flask}<p>${t}</p></div>`;
+const isle=k=>`<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="80" rx="76" ry="17" fill="#7fd8e0"/><ellipse cx="80" cy="74" rx="62" ry="15" fill="#f7d794"/><ellipse cx="80" cy="68" rx="48" ry="12" fill="${COL[k]}"/><path d="M122 70q4-24-4-40" fill="none" stroke="#9a6a3a" stroke-width="5"/><path d="M118 30q-18-8-28 6q16-4 28-6q-6-20-26-18q16 5 26 18q10-18 28-12q-18 1-28 12q20-2 24 16q-10-14-24-16" fill="#3fae6b"/><g transform="translate(34 12) scale(.9)" fill="#fff" stroke="#123a5a" stroke-width="3">${k===4?'<path d="M10 30q0-18 22-18t22 18z" fill="#c98a3c"/><rect x="10" y="30" width="44" height="24" fill="#a9682c"/><rect x="27" y="26" width="10" height="14" rx="2" fill="#ffc94d"/>':k?ST[k][1]:ST[0][1].replace(/<ellipse/g,'<ellipse fill="none"')}</g></svg>`;
+let name='',stars=[0,0,0,0,0],help=3,k,L,i,right,streak,miss,done,allMiss={};
+function party(){for(let n=0;n<60;n++){const d=document.createElement('i');d.className='bit';d.style.cssText=`left:${Math.random()*100}%;background:${COL[n%5]};animation-delay:${Math.random()*.6}s`;document.body.append(d);setTimeout(()=>d.remove(),3500)}}
+const show=h=>{m.innerHTML=h;scrollTo(0,0)};
+function home(){show(`<div class="big">${flask}</div><h1>جزر الكيمياء</h1><p><b>تحدي مختبر الكيمياء</b><br>رحلة التميز للاختبار التحصيلي<br></p><p style="margin-bottom:0"><b>إعداد:</b></p><div class="names"><span>أ / شروق الحسني</span><span>أ / هنادي العتيبي</span></div><div class="card"><input id="n" placeholder="اكتبي اسمك" maxlength="30" aria-label="اسمك"><button class="go" id="g">ابدئي الرحلة</button><p id="er" role="alert"></p></div>`);
+const go=n=>{name=n;stars=[0,0,0,0,0];help=3;allMiss={};map()};$('g').onclick=()=>{const v=$('n').value.trim();if(!v){$('er').innerHTML='اكتبي اسمك أولًا عشان نبدأ '+IC.flower;$('n').focus();return}go(v)};$('n').onkeydown=e=>{if(e.key==='Enter')$('g').click()}}
+function map(){const next=stars.indexOf(0);
+show(`${say(next<0?'ما شاء الله! فتحتي كل الجزر':next?'أحسنتِ! انفتحت لك جزيرة جديدة':'يلا'+(name?' يا '+esc(name):'')+'، نبدأ من أول جزيرة')}<div class="map">${NM.map((n,j)=>{const lock=next>=0&&j>next;return `<button class="isle${j===next?' now':''}" data-k="${j}" ${lock?'disabled':''}>${isle(j)}<b>${lock?IC.lock+' ':''}${n}</b><span>${IC.star.repeat(stars[j])}</span></button>`}).join('')}</div>${next<0?'<button class="go" id="c">'+IC.cap+' شهادتي</button>':''}`);
+document.querySelectorAll('.isle').forEach(b=>b.onclick=()=>play(+b.dataset.k));if(next<0)$('c').onclick=certificate}
+function play(j){k=j;L=mix(D.filter(d=>+d[0]===k));i=right=streak=0;miss=[];ask()}
+function ask(){const [,q,a,...w]=L[i],opts=mix([a,...w]);done=false;
+show(`<div class="hud"><button id="x">الخريطة</button><span>${NM[k]}</span><bdi dir="ltr">${i+1} / ${L.length}</bdi></div><div class="track"><div class="bar" style="width:${i/L.length*100}%"></div></div><div style="--c:${COL[k]}"><div class="card q">${f(q)}</div><div id="os"></div></div><button class="h" id="h">حذف إجابتين (${help})</button><div id="fb" role="status"></div>`);
+$('x').onclick=map;opts.forEach(o=>{const b=document.createElement('button');b.className='o';b.innerHTML=f(o);b.dataset.v=o;b.onclick=()=>answer(o);$('os').append(b)});
+$('h').disabled=!help||opts.length<4;
+$('h').onclick=()=>{help--;mix([...$('os').children].filter(b=>b.dataset.v!==a)).slice(0,2).forEach(b=>b.style.visibility='hidden');$('h').disabled=true;$('h').textContent=`حذف إجابتين (${help})`}}
+function answer(v){if(done)return;done=true;const [,q,a]=L[i],good=v===a;
+if(good){right++;streak++}else{streak=0;miss.push([q,a])}
+[...$('os').children].forEach(b=>{b.disabled=true;if(b.dataset.v===a){b.classList.add('ok');b.style.visibility='visible';b.insertAdjacentHTML('afterbegin',IC.yes+' ')}else if(b.dataset.v===v){b.classList.add('no');b.insertAdjacentHTML('afterbegin',IC.no+' ')}});
+$('h').disabled=true;
+$('fb').innerHTML=say(good?['مردودكِ مئة بالمئة .. أحسنتِ','كهروسالبيتكِ عالية جذبتِ الإجابة الصحيحة','تفاعلكِ طارد للإبداع','استقرار تام .. كأنكِ غاز نبيل'][rightN++%4]:['اقتربتِ من الصواب، واصلي المحاولة.','لا تيأسي، فكل عالمة تتعلم من أخطائها.'][wrongN++%2])+`<button class="go" id="nx">${i+1<L.length?'التالي':'أنهي الجزيرة'}</button>`;
+$('nx').onclick=()=>{i++;i<L.length?ask():island()};$('nx').scrollIntoView({block:'nearest'})}
+function island(){const p=right/L.length,s=p>=.9?3:p>=.6?2:1;stars[k]=Math.max(stars[k],s);allMiss[k]=miss;party();
+show(`<div class="big">${flask}</div><h1>خلصتي ${NM[k]}!</h1><h1 style="color:#e09400">${IC.star.repeat(s)}${IC.empty.repeat(3-s)}</h1><p>إجاباتك الصحيحة: ${right} من ${L.length}</p>${miss.length?`<div class="card"><h2>راجعي</h2><ol>${miss.map(([q,a])=>`<li>${f(q)}<br>${IC.yes} ${f(a)}</li>`).join('')}</ol></div>`:''}<button class="go" id="g">${stars.every(Boolean)?IC.cap+' استلمي شهادتك':'للخريطة'}</button><button class="ghost" id="r">أعيدي الجزيرة</button>`);
+$('g').onclick=()=>stars.every(Boolean)?certificate():map();$('r').onclick=()=>play(k)}
+async function certificate(){const who=name||'بطلة الكيمياء',TF='"El Messiri", Tajawal, Tahoma, sans-serif',NF=TF;
+try{await Promise.race([Promise.all(['700 60px "El Messiri"','400 80px Lalezar','500 40px "El Messiri"'].map(q=>document.fonts.load(q,who+'شهادة تميز'))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+const W=1200,H=1600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const grad=(y1,y2,...s)=>{const g=x.createLinearGradient(0,y1,0,y2);s.forEach((v,n)=>g.addColorStop(n/(s.length-1),v));return g};
+const O=(a,b,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+x.fillStyle=grad(0,H,'#0f8a93','#2bb3b0','#7fd6c4');x.fillRect(0,0,W,H);
+for(let n=0;n<90;n++)O((n*397)%W,(n*631)%H,2+n%4,'#ffffff30');
+// لوحة على شكل قوس
+const arch=(m,top,bot)=>{const p=new Path2D(),r=(W-2*m)/2;p.moveTo(m,bot-40);p.lineTo(m,top+r);p.arc(W/2,top+r,r,Math.PI,0);p.lineTo(W-m,bot-40);p.quadraticCurveTo(W-m,bot,W-m-40,bot);p.lineTo(m+40,bot);p.quadraticCurveTo(m,bot,m,bot-40);return p};
+x.shadowColor='#05404855';x.shadowBlur=45;x.shadowOffsetY=18;x.fillStyle=grad(80,1520,'#fff4e2','#fffdf8','#fff9ee');x.fill(arch(90,80,1520));x.shadowColor='transparent';x.shadowBlur=x.shadowOffsetY=0;
+x.strokeStyle='#e0a84a';x.lineWidth=5;x.stroke(arch(115,105,1495));x.lineWidth=2;x.stroke(arch(130,120,1480));
+// مشهد الغروب والجزيرة أعلى القوس
+x.save();x.beginPath();x.rect(0,0,W,440);x.clip();
+O(600,400,150,'#ffd66b55');O(600,400,108,'#ffb347');
+x.fillStyle='#35b7bd';x.beginPath();x.ellipse(600,436,300,38,0,0,7);x.fill();
+x.fillStyle='#f4cf8a';x.beginPath();x.ellipse(600,418,170,30,0,Math.PI,0);x.fill();x.restore();
+const leaf=(a,b,len,ang,col,w=.2)=>{x.save();x.translate(a,b);x.rotate(ang);x.fillStyle=col;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.5,-len*w*1.6,len,len*.08);x.quadraticCurveTo(len*.5,len*w*.5,0,0);x.fill();x.strokeStyle='#ffffff55';x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.5,-len*w*.5,len,len*.08);x.stroke();x.restore()};
+x.strokeStyle='#8d5a33';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(560,410);x.quadraticCurveTo(528,345,562,285);x.stroke();
+[[3.3,'#1f8a5a'],[3.9,'#3bb273'],[4.7,'#1f8a5a'],[5.5,'#3bb273'],[6.1,'#1f8a5a']].forEach(([a,col])=>leaf(562,285,105,a,col,.26));
+// أوراق استوائية وأزهار في الأركان
+const bloom=(a,b,r,col)=>{for(let n=0;n<5;n++){const t=n*1.2566;O(a+Math.cos(t)*r*.75,b+Math.sin(t)*r*.75,r*.62,col)}O(a,b,r*.45,'#ffd34e')};
+for(const [sx,sy] of [[1,1],[-1,1]]){x.save();x.translate(sx>0?0:W,H);x.scale(sx,-sy);
+[[310,1.35,'#146c4a'],[350,.95,'#27945f'],[300,.55,'#45b97c'],[270,.15,'#1f7f55']].forEach(([l,a,col])=>leaf(0,0,l,a,col));
+bloom(105,105,48,'#ff7a6b');bloom(200,58,30,'#ff9fc0');bloom(55,205,28,'#b79af0');x.restore()}
+x.direction='rtl';x.textAlign='center';
+const T=(t,y,size,col,wt=700,face=TF,a=600,max=800)=>{x.fillStyle=col;x.font=`${wt} ${size}px ${face}`;x.fillText(t,a,y,max)};
+T('شهادة تميّز',570,112,'#0d6e77');
+const dots=y=>{x.strokeStyle='#e0a84a';x.lineWidth=3;x.beginPath();x.moveTo(380,y);x.lineTo(560,y);x.moveTo(640,y);x.lineTo(820,y);x.stroke();bloom(600,y,17,'#ff7a6b')};
+dots(625);
+T('يسرّنا أن نمنح هذه الشهادة للطالبة المبدعة',702,40,'#56707a',500);
+if(name){T('عالمة الكيمياء',765,48,'#d9604c');T(who,858,86,'#123a5a',400,'Lalezar, "El Messiri", Tahoma, sans-serif',600,760)}else T('عالمة الكيمياء',820,72,'#d9604c');
+x.strokeStyle='#e0a84a';x.lineWidth=3;x.beginPath();x.moveTo(300,888);x.lineTo(900,888);x.stroke();
+T('تقديرًا لاجتهادها وإتمامها تدريبات الكيمياء للاختبار التحصيلي',935,34,'#123a5a',500);
+T('واجتيازها تحديات جزر الكيمياء بنجاح',980,34,'#123a5a',500);
+T('نسأل الله أن يوفقكِ وييسّر لكِ كل عسير',1054,40,'#0d6e77',700,NF);
+T('ويرزقكِ أعلى الدرجات في اختبار التحصيلي',1113,40,'#0d6e77',700,NF);
+T('ويحقق لكِ ما تتمنين',1172,40,'#0d6e77',700,NF);
+T('ثقي بنفسكِ فأنتِ قادرة على تحقيق طموحكِ',1240,36,'#d9604c');
+T('معلمتا المادة',1318,32,'#56707a',500);
+for(const [t,a] of [['أ. شروق الحسني',790],['أ. هنادي العتيبي',410]]){T(t,1378,42,'#123a5a',700,TF,a,330);x.strokeStyle='#e0a84a';x.lineWidth=3;x.beginPath();x.moveTo(a-140,1404);x.lineTo(a+140,1404);x.stroke()}
+const url=c.toDataURL('image/png');party();
+show(`<img id="cert" src="${url}" alt="شهادة تميز: عالمة الكيمياء ${esc(who)}. أسأل الله أن يوفقك. أ. شروق الحسني و أ. هنادي العتيبي"><button class="go" id="g">${IC.redo} البدء من جديد</button>`);
+$('g').onclick=home}
+home();
 </script>
-</body>
 </html>
